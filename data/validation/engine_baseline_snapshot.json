@@ -1,5 +1,8 @@
 {
-  "schema_version": "validation_baseline_v1",
+  "schema_version": "validation_baseline_v2",
+  "engine_version": "v2-engine",
+  "fit_tie_band": 0.01,
+  "ranking_mode": "hierarchical_premium_then_experience_exact_ties",
   "source_csv": "data\\processed\\review_baseline_frozen.csv",
   "label_thresholds": {
     "positive_min": 0.15,
@@ -311,10 +314,10 @@
     "top_policies": [
       {
         "rank": 1,
-        "policy_name": "ReAssure 2.0 Platinum+",
-        "insurer": "Niva Bupa Health",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
         "policy_fit": 0.945,
-        "experience_score": 0.1918,
+        "experience_score": 0.1615,
         "tie_break_applied": true
       },
       {
@@ -322,15 +325,15 @@
         "policy_name": "ReAssure 2.0 Titanium+",
         "insurer": "Niva Bupa Health",
         "policy_fit": 0.945,
-        "experience_score": 0.1918,
+        "experience_score": 0.065,
         "tie_break_applied": true
       },
       {
         "rank": 3,
-        "policy_name": "Aspire",
+        "policy_name": "ReAssure 2.0 Platinum+",
         "insurer": "Niva Bupa Health",
-        "policy_fit": 0.909,
-        "experience_score": 0.1918,
+        "policy_fit": 0.945,
+        "experience_score": 0.065,
         "tie_break_applied": true
       }
     ]

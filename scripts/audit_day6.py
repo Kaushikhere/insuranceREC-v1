@@ -106,7 +106,7 @@ def main() -> int:
         "Care Freedom excluded at 12L",
     )
 
-    # 5. Tie-break flip
+    # 5. Claims-heavy weights — v2: brochure leader wins (Niva corpus-mismatch guard)
     claims = client.post(
         "/api/v1/recommend",
         json={
@@ -124,8 +124,8 @@ def main() -> int:
     )
     top_insurer = claims.json()["top"][0]["policy"]["insurer"] if claims.json().get("top") else ""
     record(
-        "claims_tiebreak_niva",
-        "Niva Bupa" in top_insurer,
+        "claims_heavy_brochure_leader",
+        "Care" in top_insurer,
         f"#1 insurer={top_insurer}",
     )
 

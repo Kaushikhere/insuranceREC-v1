@@ -31,12 +31,16 @@ flowchart TD
     ELIG -->|Yes| F
 
     F --> RANK[Rank by policy_fit]
-    RANK --> TB{Within FIT_TIE_BAND\n0.05 of top?}
-    TB -->|Yes + n>5 aspects| XP[Sparse-aware experience tie-break]
-    TB -->|No| OUT[Keep fit order]
+    RANK --> TB{Within FIT_TIE_BAND\n0.01 of top?}
+    TB -->|Yes| PREM[Premium value sort]
+  TB -->|No| OUT[Keep fit order]
+    PREM --> XP{Exact policy_fit tie?}
+    XP -->|Yes + n>5 aspects| TB2[Sparse-aware experience tie-break]
+    XP -->|No| OUT2[Keep premium order]
 
-    XP --> TOP[Top 3 + reasons + warnings]
+    TB2 --> TOP[Top 3 + reasons + warnings]
     OUT --> TOP
+    OUT2 --> TOP
     EX --> TOP
     TOP --> UI
 ```
@@ -69,16 +73,20 @@ Features: cover match, co-pay, PED, room rent, restoration, premium (optional).
 **Completeness** = fraction of requested features with known values.  
 **Never** multiply: `policy_fit × completeness`.
 
-### Secondary — Experience tie-break (Day 5)
+### Secondary — Hierarchical reorder (v2-engine)
 
-Only when `policy_fit ≥ top_fit - 0.05`:
+Within `policy_fit ≥ top_fit - 0.01`:
+
+1. Sort by **indicative premium** (lower first), then
+2. On **exact** policy_fit ties only (epsilon 0.001), apply experience:
 
 ```
-experience_score = Σ(w_a × s_i,a) / Σ(w_a)   [aspects with n > 5 only]
+experience_score = Σ(w_a × s_i,a) / Σ(w_a)   [aspects with n > 5 only; corpus-mismatch excluded]
 ```
 
 - `s_i,a` = avg signed sentiment for insurer `i`, aspect `a`
 - Reviews are **insurer-level**, not plan-specific
+- Niva claims/support cells excluded from tie-break (`corpus_mismatch.py`)
 
 ---
 

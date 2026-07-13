@@ -9,6 +9,7 @@ from app.schemas.recommendation import (
     PolicyRecommendationView,
     RecommendationConfidenceView,
 )
+from app.services.hybrid_recommender import FIT_TIE_BAND
 from app.services.recommendation_presenter import format_cover_inr
 
 EXCLUDED_STEP_LABELS: dict[str, str] = {
@@ -69,7 +70,7 @@ def build_explainability_pipeline(
             label="Brochure fit scoring",
             detail=(
                 f"Ranked {eligible_count} policies by cover, co-pay, waiting period, "
-                "room rent, and restoration"
+                f"room rent, and restoration; premium breaks ties within {FIT_TIE_BAND} band"
             ),
             status="done",
         ),
@@ -77,9 +78,9 @@ def build_explainability_pipeline(
             key="experience",
             label="Customer experience",
             detail=(
-                "Review tie-break applied within similar brochure-fit band"
+                "Review tie-break applied on exact brochure-fit ties"
                 if tie_break_applied
-                else "No tie-break needed — brochure fit separated the leaders"
+                else "Premium and brochure fit separated the leaders — no review tie-break"
             ),
             status="done",
         ),

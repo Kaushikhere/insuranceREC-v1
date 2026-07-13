@@ -16,15 +16,14 @@ class FitTieGroupsTests(unittest.TestCase):
         self.assertTrue(policy_fits_equal(0.945455, 0.945454))
         self.assertFalse(policy_fits_equal(0.945455, 0.944000))
 
-    def test_default_profile_top_two_equally_suitable(self) -> None:
+    def test_default_profile_top_equally_suitable_peers(self) -> None:
         result = recommend_policies(age=28, cover_wanted=1_000_000, top_n=3)
         top = result.top
         self.assertEqual(len(top), 3)
         tied = [item for item in top if item.equally_suitable]
-        self.assertEqual(len(tied), 2)
+        self.assertGreaterEqual(len(tied), 2)
         self.assertTrue(all(policy_fits_equal(item.policy_fit, top[0].policy_fit) for item in tied))
-        self.assertFalse(top[2].equally_suitable)
-        self.assertEqual(tied[0].fit_tier_peer_count, 2)
+        self.assertEqual(tied[0].fit_tier_peer_count, len(tied))
 
 
 class FitTieApiTests(unittest.TestCase):

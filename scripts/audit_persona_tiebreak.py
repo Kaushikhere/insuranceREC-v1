@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Audit: does policy fit or experience decide the #1 recommendation?
+Audit: does policy fit, premium, or experience decide the #1 recommendation?
 
 Runs N diverse personas and compares:
-  - Fit-only winner (brochure rank before tie-break)
-  - Final winner (after sparse-aware experience tie-break)
+  - Fit-only winner (brochure rank before hierarchical reorder)
+  - Final winner (after premium + sparse-aware experience on exact ties)
 
 Run:
     python scripts/audit_persona_tiebreak.py
@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 from app.constants.canonical_aspects import CanonicalAspect
 from app.services.hybrid_recommender import (
     FIT_TIE_BAND,
-    apply_experience_tie_break,
+    apply_hierarchical_rank,
     default_experience_weights,
     recommend_policies,
 )
@@ -105,7 +105,7 @@ def audit_persona(persona: Persona) -> dict:
             "eligible_count": 0,
             "fit_winner": None,
             "final_winner": None,
-            "experience_changed_winner": False,
+            "hierarchical_changed_winner": False,
             "tie_break_applied": False,
             "verdict": "no_eligible",
         }
@@ -117,7 +117,7 @@ def audit_persona(persona: Persona) -> dict:
     )
     fit_top = fit_ranked[0]
 
-    ordered, experience_by_id, tie_break_applied, _confidence = apply_experience_tie_break(
+    ordered, experience_by_id, tie_break_applied, _confidence = apply_hierarchical_rank(
         fit_ranked,
         exp_weights,
         matrix,
@@ -125,9 +125,8 @@ def audit_persona(persona: Persona) -> dict:
     )
     final_top = ordered[0]
 
-    experience_changed = fit_top.policy.policy_id != final_top.policy.policy_id
+    hierarchical_changed = fit_top.policy.policy_id != final_top.policy.policy_id
 
-    # Cross-check with public API path
     api_result = recommend_policies(
         age=persona.age,
         cover_wanted=persona.cover_wanted,
@@ -149,36 +148,41 @@ def audit_persona(persona: Persona) -> dict:
             "policy_name": fit_top.policy.policy_name,
             "insurer": fit_top.policy.insurer,
             "policy_fit": round(fit_top.policy_fit, 4),
+            "premium_indicative_annual": fit_top.policy.premium_indicative_annual,
         },
         "final_winner": {
             "policy_id": final_top.policy.policy_id,
             "policy_name": final_top.policy.policy_name,
             "insurer": final_top.policy.insurer,
             "policy_fit": round(final_top.policy_fit, 4),
+            "premium_indicative_annual": final_top.policy.premium_indicative_annual,
             "experience_score": experience_by_id.get(final_top.policy.policy_id),
         },
-        "experience_changed_winner": experience_changed,
+        "hierarchical_changed_winner": hierarchical_changed,
+        "experience_changed_winner": hierarchical_changed,
         "tie_break_applied": tie_break_applied,
         "api_matches": api_top.policy.policy_id == final_top.policy.policy_id if api_top else False,
-        "verdict": "experience_decided" if experience_changed else "policy_fit_decided",
+        "verdict": "hierarchical_decided" if hierarchical_changed else "policy_fit_decided",
     }
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Audit policy-fit vs experience tie-break influence.")
+    parser = argparse.ArgumentParser(
+        description="Audit policy-fit vs hierarchical rank (premium + experience) influence."
+    )
     parser.add_argument("--json", action="store_true", help="Write JSON report to data/validation/")
     args = parser.parse_args()
 
     results = [audit_persona(p) for p in PERSONAS]
 
     eligible_rows = [r for r in results if r["verdict"] != "no_eligible"]
-    fit_wins = sum(1 for r in eligible_rows if not r["experience_changed_winner"])
-    exp_wins = sum(1 for r in eligible_rows if r["experience_changed_winner"])
+    fit_wins = sum(1 for r in eligible_rows if not r["hierarchical_changed_winner"])
+    hierarchical_wins = sum(1 for r in eligible_rows if r["hierarchical_changed_winner"])
     tie_break_count = sum(1 for r in eligible_rows if r["tie_break_applied"])
     total = len(eligible_rows)
 
-    print("=== PERSONA TIE-BREAK AUDIT (20 personas) ===\n")
-    print(f"FIT_TIE_BAND = {FIT_TIE_BAND}")
+    print("=== PERSONA HIERARCHICAL RANK AUDIT (20 personas) ===\n")
+    print(f"FIT_TIE_BAND = {FIT_TIE_BAND} (premium in band; experience on exact fit ties)\n")
     print(f"Eligible personas: {total}/{len(results)}\n")
     print(f"{'Persona':<28} {'Fit winner':<32} {'Final #1':<32} {'Changed?':<8}")
     print("-" * 104)
@@ -188,7 +192,7 @@ def main() -> int:
             continue
         fit = row["fit_winner"]
         final = row["final_winner"]
-        changed = "YES" if row["experience_changed_winner"] else "no"
+        changed = "YES" if row["hierarchical_changed_winner"] else "no"
         print(
             f"{row['persona']:<28} "
             f"{fit['policy_name'][:30]:<32} "
@@ -197,29 +201,32 @@ def main() -> int:
         )
 
     print("\n=== SUMMARY ===")
-    print(f"Policy fit decided #1:     {fit_wins}/{total} ({100 * fit_wins / total:.0f}%)")
-    print(f"Experience changed #1:       {exp_wins}/{total} ({100 * exp_wins / total:.0f}%)")
-    print(f"Tie-break reorder in band: {tie_break_count}/{total}")
+    print(f"Policy fit decided #1:        {fit_wins}/{total} ({100 * fit_wins / total:.0f}%)")
+    print(f"Hierarchical changed #1:      {hierarchical_wins}/{total} ({100 * hierarchical_wins / total:.0f}%)")
+    print(f"Experience tie-break in band: {tie_break_count}/{total}")
 
-    if exp_wins <= 2:
-        print("\nVERDICT: SAFE — experience is assistant only (≤2 flips). MVP defensible.")
+    if hierarchical_wins <= 2:
+        print("\nVERDICT: SAFE — premium/experience reorder rarely flips #1. MVP defensible.")
         exit_code = 0
-    elif exp_wins <= total * 0.25:
-        print("\nVERDICT: ACCEPTABLE — experience flips occasionally; policy fit still primary.")
+    elif hierarchical_wins <= total * 0.25:
+        print("\nVERDICT: ACCEPTABLE — hierarchical reorder flips occasionally; brochure fit still primary.")
         exit_code = 0
     else:
-        print("\nVERDICT: REVIEW NEEDED — experience changes winner too often.")
+        print("\nVERDICT: REVIEW NEEDED — hierarchical reorder changes winner too often.")
         print("         Do NOT rebalance corpus yet — discuss architecture first.")
         exit_code = 1
 
     if args.json:
         OUTPUT_JSON.parent.mkdir(parents=True, exist_ok=True)
         payload = {
+            "schema_version": "persona_tiebreak_audit_v2",
             "fit_tie_band": FIT_TIE_BAND,
+            "ranking_mode": "hierarchical_premium_then_experience_exact_ties",
             "persona_count": len(PERSONAS),
             "eligible_count": total,
             "policy_fit_decided": fit_wins,
-            "experience_changed_winner": exp_wins,
+            "hierarchical_changed_winner": hierarchical_wins,
+            "experience_changed_winner": hierarchical_wins,
             "tie_break_applied_count": tie_break_count,
             "personas": results,
         }

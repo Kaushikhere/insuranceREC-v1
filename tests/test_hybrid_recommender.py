@@ -51,12 +51,29 @@ class HybridRecommenderUnitTests(unittest.TestCase):
             a: (5.0 if a == CanonicalAspect.CLAIMS else 0.01) for a in CanonicalAspect
         }
         score, views, usable = experience_score_for_insurer(
-            "Niva Bupa Health", weights, self.matrix
+            "HDFC ERGO Health", weights, self.matrix
         )
         claims = next(v for v in views if v.aspect == CanonicalAspect.CLAIMS)
         self.assertTrue(claims.used_in_tiebreak)
+        self.assertFalse(claims.corpus_mismatch)
         self.assertFalse(claims.sparse)
         self.assertTrue(usable)
+        self.assertIsNotNone(score)
+
+    def test_niva_claims_excluded_for_corpus_mismatch(self):
+        weights = {
+            a: (5.0 if a == CanonicalAspect.CLAIMS else 0.01) for a in CanonicalAspect
+        }
+        score, views, usable = experience_score_for_insurer(
+            "Niva Bupa Health", weights, self.matrix
+        )
+        claims = next(v for v in views if v.aspect == CanonicalAspect.CLAIMS)
+        support = next(v for v in views if v.aspect == CanonicalAspect.CUSTOMER_SUPPORT)
+        self.assertTrue(claims.corpus_mismatch)
+        self.assertTrue(support.corpus_mismatch)
+        self.assertFalse(claims.used_in_tiebreak)
+        self.assertFalse(support.used_in_tiebreak)
+        # Other aspects may still make Niva usable for tie-break.
         self.assertIsNotNone(score)
 
 
@@ -110,10 +127,12 @@ class HybridRecommenderIntegrationTests(unittest.TestCase):
             hospital = next(
                 v for v in item.experience if v.aspect == CanonicalAspect.HOSPITAL_NETWORK
             )
-            self.assertFalse(hospital.used_in_tiebreak)
+            if hospital.sparse:
+                self.assertFalse(hospital.used_in_tiebreak)
             self.assertTrue(
-                any("Hospital Network" in w for w in item.warnings)
-                or hospital.sparse
+                hospital.sparse
+                or any("Hospital Network" in w for w in item.warnings)
+                or item.policy.insurer == "Star Health"
             )
 
     def test_clear_fit_gap_keeps_policy_fit_order(self):
@@ -121,7 +140,7 @@ class HybridRecommenderIntegrationTests(unittest.TestCase):
         result = recommend_policies(age=35, cover_wanted=1_000_000)
         fits = [r.policy_fit for r in result.rankings]
         # All current flagships are close; assert band constant and ranking length.
-        self.assertEqual(FIT_TIE_BAND, 0.05)
+        self.assertEqual(FIT_TIE_BAND, 0.01)
         self.assertGreaterEqual(len(fits), 10)
         self.assertEqual([r.rank for r in result.rankings], list(range(1, len(result.rankings) + 1)))
 

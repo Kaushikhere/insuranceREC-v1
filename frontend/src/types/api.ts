@@ -83,6 +83,7 @@ export interface ExperienceDisplayView {
   bar_percent: number;
   sparse: boolean;
   used_in_tiebreak: boolean;
+  corpus_mismatch?: boolean;
 }
 
 export interface ReviewSnippetView {

@@ -111,6 +111,7 @@ def _serialize_recommendation(rec: HybridPolicyRecommendation) -> PolicyRecommen
                 evidence_count=v.evidence_count,
                 sparse=v.sparse,
                 used_in_tiebreak=v.used_in_tiebreak,
+                corpus_mismatch=v.corpus_mismatch,
             )
             for v in rec.experience
         ],

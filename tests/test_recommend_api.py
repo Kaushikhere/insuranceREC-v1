@@ -91,7 +91,7 @@ class RecommendApiTests(unittest.TestCase):
         )
         self.assertEqual(res.status_code, 200)
         data = res.json()
-        self.assertEqual(data["meta"]["fit_tie_band"], 0.05)
+        self.assertEqual(data["meta"]["fit_tie_band"], 0.01)
         self.assertIsNone(data["top"][0]["display"])
 
     def test_compare_endpoint(self):
@@ -158,7 +158,8 @@ class RecommendApiTests(unittest.TestCase):
         self.assertIn("hdfc_optima_secure_plus", excluded_ids)
         self.assertIn("star_young_star", excluded_ids)
 
-    def test_claims_heavy_flips_niva_to_top(self):
+    def test_claims_heavy_keeps_brochure_leader_over_niva(self):
+        """v2: Niva claims/support excluded from tie-break — Care stays #1 on brochure fit."""
         res = client.post(
             "/api/v1/recommend",
             json={
@@ -177,7 +178,14 @@ class RecommendApiTests(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         top = res.json()["top"]
         self.assertGreaterEqual(len(top), 1)
-        self.assertIn("Niva Bupa", top[0]["policy"]["insurer"])
+        self.assertIn("Care", top[0]["policy"]["insurer"])
+        niva_rows = [row for row in top if "Niva Bupa" in row["policy"]["insurer"]]
+        if niva_rows:
+            claims = next(
+                a for a in niva_rows[0]["experience"] if a["aspect"] == "claims"
+            )
+            self.assertTrue(claims.get("corpus_mismatch"))
+            self.assertFalse(claims["used_in_tiebreak"])
 
     def test_care_freedom_excluded_at_12l(self):
         res = client.post(

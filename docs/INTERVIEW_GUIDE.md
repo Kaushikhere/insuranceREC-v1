@@ -6,7 +6,7 @@ Quick reference for demos, viva, and portfolio review.
 
 ## 30-second pitch
 
-> A hybrid health insurance **policy** recommender for 5 insurers and 15 plans. It ranks by **brochure fit** (cover, co-pay, PED, room, restore) first, then uses **customer review experience** only as a **tie-break** within a 0.05 band — with warnings when data is sparse or insurer-level.
+> A hybrid health insurance **policy** recommender for 5 insurers and 15 plans. It ranks by **brochure fit** first, then **indicative premium** within a 0.01 band, then **customer review experience** only on **exact** fit ties — with warnings when data is sparse, insurer-level, or corpus-mismatched (Niva claims/support).
 
 ---
 
@@ -19,7 +19,7 @@ People buy **named plans** (Care Supreme vs Care Freedom), not just a brand. Bro
 ## Architecture (one breath)
 
 ```
-Form → FastAPI → Eligibility → Policy Fit → Experience tie-break → Top 3 + warnings
+Form → FastAPI → Eligibility → Policy Fit → Premium → Experience (exact ties) → Top 3 + warnings
 ```
 
 Data: frozen CSVs. No live LLM on each request.
@@ -35,8 +35,8 @@ Data: frozen CSVs. No live LLM on each request.
 | Review aspects | 6 |
 | Frozen review rows | 875 |
 | Insurer×aspect cells | 30 (7 sparse) |
-| Tests | 87 |
-| Fit tie band | 0.05 |
+| Tests | 98 |
+| Fit tie band | 0.01 |
 
 ---
 
@@ -44,9 +44,11 @@ Data: frozen CSVs. No live LLM on each request.
 
 1. **Primary:** `policy_fit` from brochure features  
 2. **Never:** `policy_fit × completeness`  
-3. **Tie-break:** experience only within 0.05 of top fit  
-4. **Sparse:** per-insurer cells with n≤5 **excluded** from tie-break (Star hospital n=6 is usable)  
-5. **IRDAI / hospital counts:** context only — **not** in rank (`decision.md`)
+3. **In band (0.01):** cheaper indicative premium ranks higher  
+4. **Tie-break:** experience only on **exact** policy_fit ties (epsilon 0.001)  
+5. **Sparse:** per-insurer cells with n≤5 **excluded** from tie-break (Star hospital n=6 is usable)  
+6. **Corpus mismatch:** Niva claims/support **excluded** from tie-break (`corpus_mismatch.py`)  
+7. **IRDAI / hospital counts:** context only — **not** in rank (`decision.md`)
 
 ---
 

@@ -104,7 +104,10 @@ def build_snapshot() -> dict:
     df = _load_baseline()
     matrix = _build_matrix(df)
     return {
-        "schema_version": "validation_baseline_v1",
+        "schema_version": "validation_baseline_v2",
+        "engine_version": "v2-engine",
+        "fit_tie_band": 0.01,
+        "ranking_mode": "hierarchical_premium_then_experience_exact_ties",
         "source_csv": str(BASELINE_CSV.relative_to(ROOT)),
         "label_thresholds": {
             "positive_min": 0.15,

@@ -81,6 +81,7 @@ class ExperienceAspectViewModel(BaseModel):
     evidence_count: int
     sparse: bool
     used_in_tiebreak: bool
+    corpus_mismatch: bool = False
 
 
 class ExperienceDisplayView(BaseModel):

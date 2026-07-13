@@ -32,7 +32,9 @@ User → HTML form → POST /api/v1/recommend
                         ↓
               Policy fit (brochure features)
                         ↓
-              Experience tie-break (sparse-aware, band=0.05)
+              Premium value (in band, FIT_TIE_BAND=0.01)
+                        ↓
+              Experience tie-break (exact fit ties only; sparse-aware)
                         ↓
               Top 3 + reasons + warnings
 ```
@@ -156,7 +158,7 @@ Two layers:
 Example persona behaviours:
 - Age 62 → HDFC Optima Secure+ and Young Star **excluded**
 - Cover 12L → Care Freedom **excluded** (max 10L)
-- Claims-heavy weights → **Niva** takes top 3
+- Claims-heavy weights → **Care Supreme** stays #1 (v2 corpus-mismatch guard on Niva)
 
 ```powershell
 venv\Scripts\python.exe scripts\run_mvp_audit.py

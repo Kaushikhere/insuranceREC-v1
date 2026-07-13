@@ -85,16 +85,18 @@ Scoring uses normalized brochure fields, not live quote engines:
 
 ---
 
-## 6. Hybrid ranking rules (frozen)
+## 6. Hybrid ranking rules (v2-engine)
 
 ```
 Primary:   policy_fit (brochure features)
-Tie-break: insurer experience — only within FIT_TIE_BAND = 0.05 of top fit
+In band:   indicative premium (lower first) within FIT_TIE_BAND = 0.01 of top fit
+Tie-break: insurer experience — only on exact policy_fit ties (epsilon 0.001)
 Sparse:    aspects with n ≤ 5 never enter tie-break
+Mismatch:  Niva claims/support excluded from tie-break (corpus vs external validation)
 Forbidden: policy_fit × completeness, IRDAI blending, hospital count blending
 ```
 
-**Impact:** Two policies with fit 0.95 and 0.91 are **not** reordered by experience (outside band). Two at 0.95 and 0.93 can be.
+**Impact:** Experience rarely changes order. Premium separates leaders within the narrow band; reviews apply only when brochure fit scores are identical.
 
 ---
 
@@ -127,7 +129,7 @@ Documented in `docs/PERSONA_VALIDATION.md`. Summary:
 - **Young, 10L:** Care Supreme / Advantage lead; 15 eligible
 - **12L cover:** Care Freedom excluded (max 10L)
 - **Senior 62:** HDFC Optima Secure+ and Young Star excluded (age caps)
-- **Claims-heavy:** Niva policies can take top 3 via tie-break
+- **Claims-heavy:** Care Supreme stays #1 (v2); Niva claims/support excluded from tie-break
 
 ---
 

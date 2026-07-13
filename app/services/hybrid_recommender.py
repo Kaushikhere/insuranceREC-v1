@@ -1,14 +1,15 @@
 """
-Day 5 — hybrid policy recommender.
+Day 5 / v2 — hybrid policy recommender.
 
-Pipeline:
-  eligibility (Day 3) → policy-fit rank (Day 4) → sparse-aware experience tie-break
-  → Top N + reasons + warnings
+Hierarchical pipeline:
+  eligibility → policy-fit rank → value (indicative premium) within band
+  → experience tie-break only on exact policy_fit ties → Top N + reasons + warnings
 
-Rules (frozen):
-  - Rank by policy_fit only (primary)
-  - Experience reorders only within FIT_TIE_BAND of the top fit score
-  - Tie-break uses aspects with n > SPARSE_MAX_N only
+Rules (v2-engine):
+  - Primary rank: policy_fit
+  - Within FIT_TIE_BAND of top fit: cheaper indicative premium ranks higher
+  - Experience reorders only when policy_fit is equal (epsilon), not the full band
+  - Tie-break uses aspects with n > SPARSE_MAX_N; corpus-mismatch cells excluded
   - Completeness / budget_status / sparse warnings do not change scores
   - Experience is insurer-level (not plan-specific)
 """
@@ -20,6 +21,7 @@ from pathlib import Path
 from typing import Literal
 
 from app.constants.canonical_aspects import CanonicalAspect
+from app.constants.corpus_mismatch import CORPUS_MISMATCH_NOTICE, is_corpus_mismatch
 from app.services.insurer_recommender import (
     ALL_ASPECTS,
     CUSTOMER_REPORTED_LABEL,
@@ -48,12 +50,9 @@ from app.services.policy_fit_scorer import (
     PolicyFitWeights,
     rank_policies_by_fit,
 )
-from app.services.fit_tie_groups import (
-    policy_fits_equal,
-    sort_within_fit_ties,
-)
+from app.services.fit_tie_groups import policy_fits_equal
 
-FIT_TIE_BAND = 0.05
+FIT_TIE_BAND = 0.01
 DEFAULT_TOP_N = 3
 EXPERIENCE_SCOPE = "insurer"  # reviews are company-level, not plan-specific
 
@@ -68,6 +67,7 @@ class ExperienceAspectView:
     evidence_count: int
     sparse: bool
     used_in_tiebreak: bool
+    corpus_mismatch: bool = False
 
 
 @dataclass(frozen=True)
@@ -139,13 +139,16 @@ def experience_score_for_insurer(
     active = tuple(
         aspect
         for aspect in ALL_ASPECTS
-        if cells[aspect].evidence_count > sparse_max_n and base_weights[aspect] > 0
+        if cells[aspect].evidence_count > sparse_max_n
+        and base_weights[aspect] > 0
+        and not is_corpus_mismatch(insurer, aspect)
     )
 
     views: list[ExperienceAspectView] = []
     for aspect in ALL_ASPECTS:
         cell = cells[aspect]
         sparse = cell.evidence_count <= sparse_max_n
+        mismatch = is_corpus_mismatch(insurer, aspect)
         views.append(
             ExperienceAspectView(
                 aspect=aspect,
@@ -154,6 +157,7 @@ def experience_score_for_insurer(
                 evidence_count=cell.evidence_count,
                 sparse=sparse,
                 used_in_tiebreak=aspect in active,
+                corpus_mismatch=mismatch,
             )
         )
 
@@ -165,7 +169,12 @@ def experience_score_for_insurer(
     return score, tuple(views), True
 
 
-def apply_experience_tie_break(
+def _premium_sort_key(item: PolicyFitResult) -> tuple[bool, int, str]:
+    premium = item.policy.premium_indicative_annual
+    return (premium is None, premium or 10**9, item.policy.policy_id)
+
+
+def apply_hierarchical_rank(
     fit_ranked: tuple[PolicyFitResult, ...],
     experience_weights: dict[CanonicalAspect, float],
     matrix: dict[str, dict[CanonicalAspect, AspectCell]],
@@ -174,7 +183,7 @@ def apply_experience_tie_break(
     sparse_max_n: int = SPARSE_MAX_N,
 ) -> tuple[tuple[PolicyFitResult, ...], dict[str, float | None], bool, RankingConfidence]:
     """
-    Reorder policies within FIT_TIE_BAND of the top policy_fit using experience.
+    Hierarchical reorder within FIT_TIE_BAND: premium (value) then experience on exact ties.
 
     Returns:
       ordered_fits,
@@ -192,42 +201,61 @@ def apply_experience_tie_break(
     out_of_band = [item for item in fit_ranked if item.policy_fit < band_floor]
 
     experience_by_id: dict[str, float | None] = {}
-    usable_flags: list[bool] = []
-
     for item in fit_ranked:
-        score, _, usable = experience_score_for_insurer(
+        score, _, _ = experience_score_for_insurer(
             item.policy.insurer,
             experience_weights,
             matrix,
             sparse_max_n=sparse_max_n,
         )
         experience_by_id[item.policy.policy_id] = score
-        if item in in_band:
-            usable_flags.append(usable)
 
     tie_break_applied = False
     ranking_confidence: RankingConfidence = "HIGH"
 
     if len(in_band) <= 1:
-        ordered = fit_ranked
-    else:
-        if not any(usable_flags):
-            ranking_confidence = "UNCERTAIN"
-            ordered = fit_ranked
-        else:
-            # Stable sort: experience DESC, then policy_fit DESC (already close)
-            def sort_key(item: PolicyFitResult) -> tuple[float, float]:
-                exp = experience_by_id.get(item.policy.policy_id)
-                exp_key = exp if exp is not None else float("-inf")
-                return (exp_key, item.policy_fit)
+        return fit_ranked, experience_by_id, tie_break_applied, ranking_confidence
 
-            reordered_band = sorted(in_band, key=sort_key, reverse=True)
-            tie_break_applied = [p.policy.policy_id for p in reordered_band] != [
-                p.policy.policy_id for p in in_band
-            ]
-            ordered = tuple(reordered_band + out_of_band)
+    value_sorted = sorted(
+        in_band,
+        key=lambda item: (-item.policy_fit, _premium_sort_key(item)),
+    )
 
+    final_band: list[PolicyFitResult] = []
+    index = 0
+    while index < len(value_sorted):
+        end = index + 1
+        while end < len(value_sorted) and policy_fits_equal(
+            value_sorted[index].policy_fit, value_sorted[end].policy_fit
+        ):
+            end += 1
+        chunk = value_sorted[index:end]
+        if len(chunk) > 1:
+            usable = any(
+                experience_by_id.get(item.policy.policy_id) is not None for item in chunk
+            )
+            if usable:
+                def experience_key(item: PolicyFitResult) -> float:
+                    exp = experience_by_id.get(item.policy.policy_id)
+                    return exp if exp is not None else float("-inf")
+
+                reordered = sorted(chunk, key=experience_key, reverse=True)
+                if [p.policy.policy_id for p in reordered] != [
+                    p.policy.policy_id for p in chunk
+                ]:
+                    tie_break_applied = True
+                chunk = reordered
+            else:
+                ranking_confidence = "UNCERTAIN"
+        final_band.extend(chunk)
+        index = end
+
+    ordered = tuple(final_band + out_of_band)
     return ordered, experience_by_id, tie_break_applied, ranking_confidence
+
+
+# Backward-compatible alias for scripts and tests.
+apply_experience_tie_break = apply_hierarchical_rank
 
 
 def _cover_reason(selected_cover: int, cover_wanted: int) -> str:
@@ -252,6 +280,7 @@ def _build_recommendation(
     budget_annual: int | None = None,
     equally_suitable: bool = False,
     fit_tier_peer_count: int = 1,
+    fit_tie_band: float = FIT_TIE_BAND,
 ) -> HybridPolicyRecommendation:
     reasons: list[str] = [
         f"Policy fit {fit.policy_fit:.2f} from known brochure features "
@@ -280,7 +309,8 @@ def _build_recommendation(
 
     if tie_break_applied:
         reasons.append(
-            f"Order adjusted within FIT_TIE_BAND={FIT_TIE_BAND} using sparse-aware experience"
+            f"Order adjusted within FIT_TIE_BAND={fit_tie_band}: "
+            "indicative premium first, then sparse-aware experience on exact fit ties"
         )
 
     warnings: list[str] = []
@@ -296,6 +326,11 @@ def _build_recommendation(
 
     weights = normalize_weights(experience_weights)
     for view in experience_views:
+        if view.corpus_mismatch and weights[view.aspect] > 0:
+            warnings.append(
+                f"{view.aspect_label}: {CUSTOMER_REPORTED_LABEL} excluded from tie-break "
+                f"(corpus vs external validation mismatch)"
+            )
         if view.evidence_count > SPARSE_MAX_N:
             continue
         if weights[view.aspect] < SPARSE_WEIGHT_WARNING_THRESHOLD:
@@ -305,6 +340,9 @@ def _build_recommendation(
             f"{view.evidence_count} review snippet(s) "
             f"(weight {weights[view.aspect]:.2f}) — insurer-level, interpret cautiously"
         )
+
+    if any(v.corpus_mismatch for v in experience_views):
+        warnings.append(CORPUS_MISMATCH_NOTICE)
 
     warnings.append(
         "Experience scores are insurer-level proxies, not ratings of this specific plan name"
@@ -345,7 +383,7 @@ def recommend_policies(
     aggregate_csv: Path | None = None,
 ) -> HybridRecommendationResult:
     """
-    End-to-end hybrid recommendation: filter → policy-fit rank → experience tie-break.
+    End-to-end hybrid recommendation: filter → policy-fit rank → hierarchical reorder.
     """
     policies = load_policies(policies_csv)
     matrix = load_insurer_aspect_matrix(aggregate_csv)
@@ -405,14 +443,14 @@ def recommend_policies(
     )
 
     ordered_fits, experience_by_id, tie_break_applied, tie_confidence = (
-        apply_experience_tie_break(
+        apply_hierarchical_rank(
             fit_ranked,
             exp_weights,
             matrix,
             fit_tie_band=fit_tie_band,
         )
     )
-    ordered_list = sort_within_fit_ties(list(ordered_fits))
+    ordered_list = list(ordered_fits)
 
     combined_confidence: RankingConfidence = (
         "UNCERTAIN"
@@ -452,6 +490,7 @@ def recommend_policies(
                 budget_annual=budget_annual,
                 equally_suitable=equally,
                 fit_tier_peer_count=peers_in_top if idx <= top_n else 1,
+                fit_tie_band=fit_tie_band,
             )
         )
 

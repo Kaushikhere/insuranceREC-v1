@@ -45,10 +45,11 @@ This is **behavioural validation**, not accuracy vs ground truth (we have no hum
 - **Young Star** excluded (`age_out_of_range` — max entry 40)
 - 13 policies remain eligible
 
-### claims_heavy — tie-break flip
-- Niva has stronger claims experience (n>5, usable)
-- Within FIT_TIE_BAND, experience reorders to **all-Niva top 3**
-- Proves reviews affect order only as secondary signal
+### claims_heavy — v2 hierarchical rank (no Niva flip)
+
+- Claims-heavy weights no longer push Niva to #1 (corpus-mismatch guard on Niva claims/support)
+- **Care Supreme** stays #1 on brochure fit + premium within band
+- Proves reviews are a last-resort tie-break, not the primary signal
 
 ---
 
