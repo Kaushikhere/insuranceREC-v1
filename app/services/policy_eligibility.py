@@ -14,9 +14,16 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from app.constants.policy_catalog import (
+    CatalogTier,
+    is_in_default_ranking_pool,
+    parse_catalog_tier,
+    parse_specialization_tags,
+)
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_POLICIES_CSV = PROJECT_ROOT / "data" / "policies" / "policies_expanded.csv"
-# Prefer expanded catalog (15 policies). Fall back to legacy 5-policy file if needed.
+# Prefer expanded catalog (v2: 40+ policies). Fall back to legacy 5-policy file if needed.
 _LEGACY_POLICIES_CSV = PROJECT_ROOT / "data" / "policies" / "policies.csv"
 
 BudgetStatus = Literal["WITHIN_BUDGET", "OVER_BUDGET", "UNKNOWN"]
@@ -25,6 +32,7 @@ ExcludedReason = Literal[
     "insufficient_cover",
     "over_budget",
     "premium_unknown_strict",
+    "specialized_product",
 ]
 
 
@@ -48,6 +56,8 @@ class PolicyRecord:
     source_url: str
     as_of_date: str
     verified: bool
+    catalog_tier: CatalogTier = "core"
+    specialization_tags: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -97,6 +107,10 @@ def load_policies(csv_path: Path | None = None) -> tuple[PolicyRecord, ...]:
                     source_url=row["source_url"],
                     as_of_date=row["as_of_date"],
                     verified=str(row.get("verified", "")).lower() == "true",
+                    catalog_tier=parse_catalog_tier(row.get("catalog_tier")),
+                    specialization_tags=parse_specialization_tags(
+                        row.get("specialization_tags")
+                    ),
                 )
             )
     return tuple(policies)
@@ -152,6 +166,21 @@ def evaluate_policy_eligibility(
             selected_cover=None,
             budget_status=budget_status,
             excluded_reason="age_out_of_range",
+        )
+
+    if not is_in_default_ranking_pool(
+        catalog_tier=policy.catalog_tier,
+        specialization_tags=policy.specialization_tags,
+        age=age,
+        min_entry_age_years=policy.min_entry_age_years,
+        max_entry_age_years=policy.max_entry_age_years,
+    ):
+        return PolicyEligibilityResult(
+            policy=policy,
+            eligible=False,
+            selected_cover=None,
+            budget_status=budget_status,
+            excluded_reason="specialized_product",
         )
 
     if not has_sufficient_cover(policy.sum_insured_options, cover_wanted):

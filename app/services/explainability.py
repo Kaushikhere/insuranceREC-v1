@@ -17,6 +17,7 @@ EXCLUDED_STEP_LABELS: dict[str, str] = {
     "insufficient_cover": "cover amount",
     "over_budget": "budget",
     "premium_unknown_strict": "unknown premium (strict budget)",
+    "specialized_product": "specialized product",
 }
 
 

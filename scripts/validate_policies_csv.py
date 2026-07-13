@@ -36,8 +36,12 @@ def main() -> int:
     review_rows = load_csv(REVIEW_BASELINE)
     review_insurers = {r["insurer"] for r in review_rows}
 
-    if len(policies) < 15:
-        errors.append(f"Expected at least 15 policies (5x3), got {len(policies)}")
+    if len(policies) < 45:
+        errors.append(f"Expected at least 45 policies (v2 catalog), got {len(policies)}")
+
+    core_count = sum(1 for p in policies if p.get("catalog_tier", "core") == "core")
+    if core_count < 25:
+        errors.append(f"Expected at least 25 core policies, got {core_count}")
 
     policy_ids = [p["policy_id"] for p in policies]
     if len(policy_ids) != len(set(policy_ids)):
@@ -52,6 +56,9 @@ def main() -> int:
             errors.append(f"Mapped insurer not in review baseline: {map_review[insurer]}")
         if p.get("verified", "").lower() != "true":
             errors.append(f"Policy not verified: {p['policy_id']}")
+        tier = p.get("catalog_tier", "core").strip().lower()
+        if tier not in {"core", "specialized"}:
+            errors.append(f"Invalid catalog_tier for {p['policy_id']}: {tier}")
         si = p.get("sum_insured_options", "")
         parts = [x.strip() for x in si.split("|") if x.strip()]
         if not parts:
@@ -66,11 +73,16 @@ def main() -> int:
         errors.append("Expected 5 distinct insurers in policies.csv")
 
     counts = {}
+    core_counts = {}
     for p in policies:
         counts[p["insurer"]] = counts.get(p["insurer"], 0) + 1
+        if p.get("catalog_tier", "core") == "core":
+            core_counts[p["insurer"]] = core_counts.get(p["insurer"], 0) + 1
     for insurer, n in counts.items():
-        if n < 3:
-            errors.append(f"Expected >=3 policies for {insurer}, got {n}")
+        if n < 5:
+            errors.append(f"Expected >=5 policies for {insurer}, got {n}")
+        if core_counts.get(insurer, 0) < 4:
+            errors.append(f"Expected >=4 core policies for {insurer}, got {core_counts.get(insurer, 0)}")
 
     if errors:
         print("Day 2 policy dataset validation FAILED:")
@@ -80,6 +92,7 @@ def main() -> int:
 
     print("Policy dataset validation OK")
     print(f"  policies: {len(policies)}")
+    print(f"  core policies: {core_count}")
     print(f"  per insurer: {dict(sorted(counts.items()))}")
     return 0
 

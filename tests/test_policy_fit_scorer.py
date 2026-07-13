@@ -169,7 +169,7 @@ class PolicyFitScorerIntegrationTests(unittest.TestCase):
     def test_ranks_all_eligible_policies_with_breakdown(self):
         eligible = eligible_policies(self.policies, age=35, cover_wanted=1_000_000)
         ranked = rank_policies_by_fit(eligible, cover_wanted=1_000_000)
-        self.assertEqual(len(ranked), 15)
+        self.assertGreaterEqual(len(ranked), 25)
         fits = [r.policy_fit for r in ranked]
         self.assertEqual(fits, sorted(fits, reverse=True))
         for result in ranked:

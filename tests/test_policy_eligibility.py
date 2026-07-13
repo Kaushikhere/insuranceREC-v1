@@ -105,20 +105,23 @@ class PolicyEligibilityIntegrationTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.policies = load_policies()
 
-    def test_loads_fifteen_policies(self):
-        self.assertEqual(len(self.policies), 15)
+    def test_loads_expanded_v2_catalog(self):
+        self.assertGreaterEqual(len(self.policies), 45)
+        core = sum(1 for p in self.policies if p.catalog_tier == "core")
+        self.assertGreaterEqual(core, 25)
 
-    def test_three_policies_per_insurer(self):
+    def test_at_least_five_policies_per_insurer(self):
         from collections import Counter
 
         counts = Counter(p.insurer for p in self.policies)
         self.assertEqual(len(counts), 5)
         for insurer, n in counts.items():
-            self.assertGreaterEqual(n, 3, msg=insurer)
+            self.assertGreaterEqual(n, 5, msg=insurer)
 
-    def test_profile_young_10l_cover_all_eligible_without_budget(self):
+    def test_profile_young_10l_cover_core_pool_without_budget(self):
         results = eligible_policies(self.policies, age=35, cover_wanted=1_000_000)
-        self.assertEqual(len(results), 15)
+        self.assertGreaterEqual(len(results), 25)
+        self.assertLessEqual(len(results), 35)
         for result in results:
             self.assertGreaterEqual(result.selected_cover or 0, 1_000_000)
             self.assertEqual(result.budget_status, "UNKNOWN")
@@ -130,7 +133,7 @@ class PolicyEligibilityIntegrationTests(unittest.TestCase):
         self.assertEqual(care.selected_cover, 1_500_000)
         freedom = next(r for r in results if r.policy.policy_id == "care_freedom")
         self.assertFalse(freedom.eligible)
-        self.assertEqual(freedom.excluded_reason, "insufficient_cover")
+        self.assertEqual(freedom.excluded_reason, "specialized_product")
 
     def test_profile_senior_excludes_hdfc_plus_and_young_star(self):
         results = filter_policies(self.policies, age=62, cover_wanted=1_000_000)
@@ -140,16 +143,16 @@ class PolicyEligibilityIntegrationTests(unittest.TestCase):
         young = next(r for r in results if r.policy.policy_id == "star_young_star")
         self.assertFalse(young.eligible)
         eligible = eligible_policies(self.policies, age=62, cover_wanted=1_000_000)
-        self.assertEqual(len(eligible), 13)
+        self.assertGreaterEqual(len(eligible), 25)
 
     def test_profile_15l_cover_two_user_profiles_gate(self):
         profile_a = eligible_policies(self.policies, age=28, cover_wanted=1_500_000)
         profile_b = eligible_policies(
             self.policies, age=45, cover_wanted=1_500_000, budget_annual=30_000
         )
-        # Care Freedom max SI 10L out; age 45 also drops Young Star (max 40)
-        self.assertEqual(len(profile_a), 14)  # Freedom out only
-        self.assertEqual(len(profile_b), 13)  # Freedom + Young Star out
+        # Care Freedom is specialized (not cover-gated); Young Star out at age 45
+        self.assertEqual(len(profile_a), 31)
+        self.assertEqual(len(profile_b), 30)
         for result in profile_a + profile_b:
             self.assertGreaterEqual(result.selected_cover or 0, 1_500_000)
 
