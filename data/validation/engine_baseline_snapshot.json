@@ -1,0 +1,380 @@
+{
+  "schema_version": "validation_baseline_v1",
+  "source_csv": "data\\processed\\review_baseline_frozen.csv",
+  "label_thresholds": {
+    "positive_min": 0.15,
+    "negative_max": -0.15
+  },
+  "sparse_max_n": 5,
+  "matrix": [
+    {
+      "insurer": "Care Health Insurance",
+      "aspect": "claims",
+      "aspect_label": "Claims",
+      "evidence_count": 90,
+      "avg_signed_score": 0.1778,
+      "sentiment_label": "Positive",
+      "sparse": false
+    },
+    {
+      "insurer": "Care Health Insurance",
+      "aspect": "customer_support",
+      "aspect_label": "Customer Support",
+      "evidence_count": 84,
+      "avg_signed_score": 0.2125,
+      "sentiment_label": "Positive",
+      "sparse": false
+    },
+    {
+      "insurer": "Care Health Insurance",
+      "aspect": "transparency",
+      "aspect_label": "Transparency",
+      "evidence_count": 5,
+      "avg_signed_score": -0.9,
+      "sentiment_label": "Negative",
+      "sparse": true
+    },
+    {
+      "insurer": "Care Health Insurance",
+      "aspect": "hospital_network",
+      "aspect_label": "Hospital Network",
+      "evidence_count": 4,
+      "avg_signed_score": 0.05,
+      "sentiment_label": "Mixed",
+      "sparse": true
+    },
+    {
+      "insurer": "Care Health Insurance",
+      "aspect": "app_experience",
+      "aspect_label": "App Experience",
+      "evidence_count": 40,
+      "avg_signed_score": -0.0775,
+      "sentiment_label": "Mixed",
+      "sparse": false
+    },
+    {
+      "insurer": "Care Health Insurance",
+      "aspect": "pricing_value",
+      "aspect_label": "Price / Value",
+      "evidence_count": 12,
+      "avg_signed_score": 0.3333,
+      "sentiment_label": "Positive",
+      "sparse": false
+    },
+    {
+      "insurer": "Niva Bupa Health",
+      "aspect": "claims",
+      "aspect_label": "Claims",
+      "evidence_count": 63,
+      "avg_signed_score": 0.2579,
+      "sentiment_label": "Positive",
+      "sparse": false
+    },
+    {
+      "insurer": "Niva Bupa Health",
+      "aspect": "customer_support",
+      "aspect_label": "Customer Support",
+      "evidence_count": 58,
+      "avg_signed_score": 0.2526,
+      "sentiment_label": "Positive",
+      "sparse": false
+    },
+    {
+      "insurer": "Niva Bupa Health",
+      "aspect": "transparency",
+      "aspect_label": "Transparency",
+      "evidence_count": 3,
+      "avg_signed_score": -0.8333,
+      "sentiment_label": "Negative",
+      "sparse": true
+    },
+    {
+      "insurer": "Niva Bupa Health",
+      "aspect": "hospital_network",
+      "aspect_label": "Hospital Network",
+      "evidence_count": 4,
+      "avg_signed_score": 0.425,
+      "sentiment_label": "Positive",
+      "sparse": true
+    },
+    {
+      "insurer": "Niva Bupa Health",
+      "aspect": "app_experience",
+      "aspect_label": "App Experience",
+      "evidence_count": 5,
+      "avg_signed_score": -0.16,
+      "sentiment_label": "Negative",
+      "sparse": true
+    },
+    {
+      "insurer": "Niva Bupa Health",
+      "aspect": "pricing_value",
+      "aspect_label": "Price / Value",
+      "evidence_count": 20,
+      "avg_signed_score": 0.065,
+      "sentiment_label": "Mixed",
+      "sparse": false
+    },
+    {
+      "insurer": "Star Health",
+      "aspect": "claims",
+      "aspect_label": "Claims",
+      "evidence_count": 72,
+      "avg_signed_score": 0.1118,
+      "sentiment_label": "Mixed",
+      "sparse": false
+    },
+    {
+      "insurer": "Star Health",
+      "aspect": "customer_support",
+      "aspect_label": "Customer Support",
+      "evidence_count": 68,
+      "avg_signed_score": 0.2515,
+      "sentiment_label": "Positive",
+      "sparse": false
+    },
+    {
+      "insurer": "Star Health",
+      "aspect": "transparency",
+      "aspect_label": "Transparency",
+      "evidence_count": 6,
+      "avg_signed_score": -0.9083,
+      "sentiment_label": "Negative",
+      "sparse": false
+    },
+    {
+      "insurer": "Star Health",
+      "aspect": "hospital_network",
+      "aspect_label": "Hospital Network",
+      "evidence_count": 6,
+      "avg_signed_score": 0.3167,
+      "sentiment_label": "Positive",
+      "sparse": false
+    },
+    {
+      "insurer": "Star Health",
+      "aspect": "app_experience",
+      "aspect_label": "App Experience",
+      "evidence_count": 8,
+      "avg_signed_score": -0.1688,
+      "sentiment_label": "Negative",
+      "sparse": false
+    },
+    {
+      "insurer": "Star Health",
+      "aspect": "pricing_value",
+      "aspect_label": "Price / Value",
+      "evidence_count": 17,
+      "avg_signed_score": 0.5294,
+      "sentiment_label": "Positive",
+      "sparse": false
+    },
+    {
+      "insurer": "HDFC ERGO Health",
+      "aspect": "claims",
+      "aspect_label": "Claims",
+      "evidence_count": 45,
+      "avg_signed_score": -0.2167,
+      "sentiment_label": "Negative",
+      "sparse": false
+    },
+    {
+      "insurer": "HDFC ERGO Health",
+      "aspect": "customer_support",
+      "aspect_label": "Customer Support",
+      "evidence_count": 51,
+      "avg_signed_score": -0.3765,
+      "sentiment_label": "Negative",
+      "sparse": false
+    },
+    {
+      "insurer": "HDFC ERGO Health",
+      "aspect": "transparency",
+      "aspect_label": "Transparency",
+      "evidence_count": 8,
+      "avg_signed_score": -0.8125,
+      "sentiment_label": "Negative",
+      "sparse": false
+    },
+    {
+      "insurer": "HDFC ERGO Health",
+      "aspect": "hospital_network",
+      "aspect_label": "Hospital Network",
+      "evidence_count": 4,
+      "avg_signed_score": 0.0,
+      "sentiment_label": "Mixed",
+      "sparse": true
+    },
+    {
+      "insurer": "HDFC ERGO Health",
+      "aspect": "app_experience",
+      "aspect_label": "App Experience",
+      "evidence_count": 33,
+      "avg_signed_score": -0.4121,
+      "sentiment_label": "Negative",
+      "sparse": false
+    },
+    {
+      "insurer": "HDFC ERGO Health",
+      "aspect": "pricing_value",
+      "aspect_label": "Price / Value",
+      "evidence_count": 17,
+      "avg_signed_score": 0.1353,
+      "sentiment_label": "Mixed",
+      "sparse": false
+    },
+    {
+      "insurer": "ICICI Lombard Health",
+      "aspect": "claims",
+      "aspect_label": "Claims",
+      "evidence_count": 63,
+      "avg_signed_score": -0.0087,
+      "sentiment_label": "Mixed",
+      "sparse": false
+    },
+    {
+      "insurer": "ICICI Lombard Health",
+      "aspect": "customer_support",
+      "aspect_label": "Customer Support",
+      "evidence_count": 41,
+      "avg_signed_score": 0.111,
+      "sentiment_label": "Mixed",
+      "sparse": false
+    },
+    {
+      "insurer": "ICICI Lombard Health",
+      "aspect": "transparency",
+      "aspect_label": "Transparency",
+      "evidence_count": 8,
+      "avg_signed_score": -0.4875,
+      "sentiment_label": "Negative",
+      "sparse": false
+    },
+    {
+      "insurer": "ICICI Lombard Health",
+      "aspect": "hospital_network",
+      "aspect_label": "Hospital Network",
+      "evidence_count": 1,
+      "avg_signed_score": 0.0,
+      "sentiment_label": "Mixed",
+      "sparse": true
+    },
+    {
+      "insurer": "ICICI Lombard Health",
+      "aspect": "app_experience",
+      "aspect_label": "App Experience",
+      "evidence_count": 21,
+      "avg_signed_score": 0.0286,
+      "sentiment_label": "Mixed",
+      "sparse": false
+    },
+    {
+      "insurer": "ICICI Lombard Health",
+      "aspect": "pricing_value",
+      "aspect_label": "Price / Value",
+      "evidence_count": 18,
+      "avg_signed_score": 0.15,
+      "sentiment_label": "Positive",
+      "sparse": false
+    }
+  ],
+  "care_topic_frequency": [
+    {
+      "aspect": "claims",
+      "snippet_count": 90
+    },
+    {
+      "aspect": "customer_support",
+      "snippet_count": 84
+    },
+    {
+      "aspect": "app_experience",
+      "snippet_count": 40
+    },
+    {
+      "aspect": "pricing_value",
+      "snippet_count": 12
+    },
+    {
+      "aspect": "transparency",
+      "snippet_count": 5
+    },
+    {
+      "aspect": "hospital_network",
+      "snippet_count": 4
+    }
+  ],
+  "level4_scenario": {
+    "age": 28,
+    "cover_wanted": 1000000,
+    "experience_weights": "balanced (all 1.0)",
+    "top_policies": [
+      {
+        "rank": 1,
+        "policy_name": "ReAssure 2.0 Platinum+",
+        "insurer": "Niva Bupa Health",
+        "policy_fit": 0.945,
+        "experience_score": 0.1918,
+        "tie_break_applied": true
+      },
+      {
+        "rank": 2,
+        "policy_name": "ReAssure 2.0 Titanium+",
+        "insurer": "Niva Bupa Health",
+        "policy_fit": 0.945,
+        "experience_score": 0.1918,
+        "tie_break_applied": true
+      },
+      {
+        "rank": 3,
+        "policy_name": "Aspire",
+        "insurer": "Niva Bupa Health",
+        "policy_fit": 0.909,
+        "experience_score": 0.1918,
+        "tie_break_applied": true
+      }
+    ]
+  },
+  "level10_blind_comparison": {
+    "Care Health Insurance": {
+      "Claims": "Positive",
+      "Customer Support": "Positive",
+      "Transparency": "Negative",
+      "Hospital Network": "Mixed",
+      "App Experience": "Mixed",
+      "Price / Value": "Positive"
+    },
+    "Niva Bupa Health": {
+      "Claims": "Positive",
+      "Customer Support": "Positive",
+      "Transparency": "Negative",
+      "Hospital Network": "Positive",
+      "App Experience": "Negative",
+      "Price / Value": "Mixed"
+    },
+    "Star Health": {
+      "Claims": "Mixed",
+      "Customer Support": "Positive",
+      "Transparency": "Negative",
+      "Hospital Network": "Positive",
+      "App Experience": "Negative",
+      "Price / Value": "Positive"
+    },
+    "HDFC ERGO Health": {
+      "Claims": "Negative",
+      "Customer Support": "Negative",
+      "Transparency": "Negative",
+      "Hospital Network": "Mixed",
+      "App Experience": "Negative",
+      "Price / Value": "Mixed"
+    },
+    "ICICI Lombard Health": {
+      "Claims": "Mixed",
+      "Customer Support": "Mixed",
+      "Transparency": "Negative",
+      "Hospital Network": "Mixed",
+      "App Experience": "Mixed",
+      "Price / Value": "Positive"
+    }
+  }
+}

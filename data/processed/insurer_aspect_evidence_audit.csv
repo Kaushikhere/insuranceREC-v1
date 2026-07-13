@@ -1,0 +1,31 @@
+insurer,aspect,aspect_label,review_score,n,evidence_status
+ICICI Lombard Health,hospital_network,Hospital Network,0.0000,1,SPARSE
+Niva Bupa Health,transparency,Transparency,-0.8333,3,SPARSE
+Care Health Insurance,hospital_network,Hospital Network,0.0500,4,SPARSE
+HDFC ERGO Health,hospital_network,Hospital Network,0.0000,4,SPARSE
+Niva Bupa Health,hospital_network,Hospital Network,0.4250,4,SPARSE
+Care Health Insurance,transparency,Transparency,-0.9000,5,SPARSE
+Niva Bupa Health,app_experience,App Experience,-0.1600,5,SPARSE
+Star Health,hospital_network,Hospital Network,0.3167,6,OK
+Star Health,transparency,Transparency,-0.9083,6,OK
+HDFC ERGO Health,transparency,Transparency,-0.8125,8,OK
+ICICI Lombard Health,transparency,Transparency,-0.4875,8,OK
+Star Health,app_experience,App Experience,-0.1688,8,OK
+Care Health Insurance,pricing_value,Price / Value,0.3333,12,OK
+HDFC ERGO Health,pricing_value,Price / Value,0.1353,17,OK
+Star Health,pricing_value,Price / Value,0.5294,17,OK
+ICICI Lombard Health,pricing_value,Price / Value,0.1500,18,OK
+Niva Bupa Health,pricing_value,Price / Value,0.0650,20,OK
+ICICI Lombard Health,app_experience,App Experience,0.0286,21,OK
+HDFC ERGO Health,app_experience,App Experience,-0.4121,33,OK
+Care Health Insurance,app_experience,App Experience,-0.0775,40,OK
+ICICI Lombard Health,customer_support,Customer Support,0.1110,41,OK
+HDFC ERGO Health,claims,Claims,-0.2167,45,OK
+HDFC ERGO Health,customer_support,Customer Support,-0.3765,51,OK
+Niva Bupa Health,customer_support,Customer Support,0.2526,58,OK
+ICICI Lombard Health,claims,Claims,-0.0087,63,OK
+Niva Bupa Health,claims,Claims,0.2579,63,OK
+Star Health,customer_support,Customer Support,0.2515,68,OK
+Star Health,claims,Claims,0.1118,72,OK
+Care Health Insurance,customer_support,Customer Support,0.2125,84,OK
+Care Health Insurance,claims,Claims,0.1778,90,OK

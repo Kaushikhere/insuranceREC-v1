@@ -1,0 +1,151 @@
+# Limitations — Health Policy Recommender MVP
+
+**Last updated:** 2026-07-12  
+**Scope:** Honest boundaries of what this system can and cannot claim.
+
+This document is for reviewers, users, and interviewers. Read it before treating outputs as financial advice.
+
+---
+
+## 1. People buy policies, not insurers — but reviews are insurer-level
+
+**What we do:** Rank **15 named health policies** using brochure features (co-pay, PED, room rent, restoration, cover match).
+
+**What reviews measure:** **Insurer-level** customer-reported experience from scraped snippets — not ratings of a specific plan name.
+
+**Impact:**
+- Care Supreme and Care Freedom share the same Care experience score.
+- Niva Platinum+ and Titanium+ share the same Niva experience score.
+
+**Mitigation:** Every API/UI result includes a warning: *"Experience scores are insurer-level proxies, not ratings of this specific plan name."*
+
+**Not a bug for MVP** — it's a data constraint we disclose.
+
+---
+
+## 2. Sparse review evidence (n ≤ 5)
+
+Of 30 insurer×aspect cells (5 insurers × 6 aspects), **7 are SPARSE** (≤5 review snippets).
+
+| Aspect | Sparse insurers | Used in tie-break? |
+|--------|-----------------|-------------------|
+| Claims | None | Yes, when weighted |
+| Customer Support | None | Yes |
+| Transparency | Care, Niva (n≤5) | Yes — cells with n>5 only |
+| **Hospital Network** | **4/5 insurers (n=1–4); Star n=6** | **Per-insurer: only Star when n>5** |
+| App Experience | Niva (n=5) | Yes — cells with n>5 only |
+| Pricing / Value | None | Yes |
+
+**Impact:** Hospital-heavy personas can only reorder **Star Health** policies via hospital reviews; other insurers show sparse warnings. Per-insurer sparse cells are excluded from tie-break.
+
+**Frozen decision:** See `decision.md` — Claims & Hospital official stats are **CONTEXT_ONLY**, never blended into rank.
+
+---
+
+## 3. Indicative premiums (reference profile)
+
+`premium_indicative_annual` is filled for all 15 policies using a **reference profile** (age 28, 10L SI, metro, 1yr). See `docs/PREMIUM_METHODOLOGY.md`.
+
+**Impact:**
+- Budget filtering works when user supplies a budget
+- Values are **estimated**, not live quotes (`verified=false`)
+- `budget_strict=True` with very low budget may exclude all policies
+
+**Mitigation:** UI/API warn when budget omitted; disclose indicative nature in demos.
+
+---
+
+## 4. Policy dataset is MVP-scale, not exhaustive
+
+| Fact | Detail |
+|------|--------|
+| Active catalog | **15 policies** — 3 per insurer (`policies_expanded.csv`) |
+| Insurers | Care, HDFC ERGO, ICICI Lombard, Niva Bupa, Star Health |
+| Legacy file | `policies.csv` still has 5 rows; loader prefers expanded file |
+| SI menus | Best-effort from brochures; `normalization_notes` flag medium confidence |
+| UINs | Some variant families share UIN (e.g. Niva Platinum+ / Titanium+) |
+| Disclosure check | `policy_disclosure_check_expanded.csv` is a **stub** — fields pending |
+
+**Impact:** Rankings are comparative within this catalog only, not "best policy in India."
+
+---
+
+## 5. Policy fit features are brochure-derived
+
+Scoring uses normalized brochure fields, not live quote engines:
+
+- Cover match (exact slab vs over-slab)
+- Co-pay %
+- PED waiting years
+- Room rent category (ACTUALS, ANY_ROOM, SINGLE_PRIVATE, SHARED, CAPPED, …)
+- Restoration benefit tier
+- Premium fit (skipped when unknown)
+
+**Impact:** Optional riders (Smart Select co-pay, room modifiers, voluntary deductibles) are **not** modeled unless encoded in the base row.
+
+---
+
+## 6. Hybrid ranking rules (frozen)
+
+```
+Primary:   policy_fit (brochure features)
+Tie-break: insurer experience — only within FIT_TIE_BAND = 0.05 of top fit
+Sparse:    aspects with n ≤ 5 never enter tie-break
+Forbidden: policy_fit × completeness, IRDAI blending, hospital count blending
+```
+
+**Impact:** Two policies with fit 0.95 and 0.91 are **not** reordered by experience (outside band). Two at 0.95 and 0.93 can be.
+
+---
+
+## 7. Sentiment / LLM pipeline is frozen
+
+- **875** review×aspect rows in `gemini_review_aspect_sentiments_v3_rescored.csv`
+- Aggregate baseline: `review_baseline_frozen.csv` (30 cells)
+- **No live Gemini call** at recommendation time
+
+**Do not rerun** Gemini for ranking consistency. See `docs/INSURER_ENGINE_FROZEN.md`.
+
+---
+
+## 8. What this is NOT
+
+| Not this | Why |
+|----------|-----|
+| IRDAI-licensed advice | Academic/portfolio MVP |
+| Personalized medical underwriting | Age + cover gates only |
+| Hospital proximity check | No geo/network lookup |
+| Live premium quote | Premiums not in CSV |
+| Fraud or compliance system | Review scraping + heuristics |
+
+---
+
+## 9. Known persona behaviours (validated)
+
+Documented in `docs/PERSONA_VALIDATION.md`. Summary:
+
+- **Young, 10L:** Care Supreme / Advantage lead; 15 eligible
+- **12L cover:** Care Freedom excluded (max 10L)
+- **Senior 62:** HDFC Optima Secure+ and Young Star excluded (age caps)
+- **Claims-heavy:** Niva policies can take top 3 via tie-break
+
+---
+
+## 10. Future work (out of MVP scope)
+
+- Fill premiums and disclosure check fields
+- Plan-specific reviews or policy-family tags
+- Regional hospital panel lookup
+- Auth, rate limits, production deployment
+- Expand catalog beyond 15 policies
+
+---
+
+## References
+
+| Doc | Purpose |
+|-----|---------|
+| `decision.md` | IRDAI / hospital context-only decision |
+| `docs/INSURER_ENGINE_FROZEN.md` | Frozen review engine |
+| `docs/MVP_ARCHITECTURE.md` | System design |
+| `docs/PERSONA_VALIDATION.md` | Test personas + expected behaviour |

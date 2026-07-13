@@ -1,0 +1,31 @@
+insurer,aspect,aspect_label,review_aspect_count,avg_signed_score,backend,schema_version,model
+Care Health Insurance,claims,Claims,90,0.1778,gemini,v3,gemini-3.1-flash-lite
+Care Health Insurance,customer_support,Customer Support,84,0.2125,gemini,v3,gemini-3.1-flash-lite
+Care Health Insurance,transparency,Transparency,5,-0.9000,gemini,v3,gemini-3.1-flash-lite
+Care Health Insurance,hospital_network,Hospital Network,4,0.0500,gemini,v3,gemini-3.1-flash-lite
+Care Health Insurance,app_experience,App Experience,40,-0.0775,gemini,v3,gemini-3.1-flash-lite
+Care Health Insurance,pricing_value,Price / Value,12,0.3333,gemini,v3,gemini-3.1-flash-lite
+HDFC ERGO Health,claims,Claims,45,-0.2167,gemini,v3,gemini-3.1-flash-lite
+HDFC ERGO Health,customer_support,Customer Support,51,-0.3765,gemini,v3,gemini-3.1-flash-lite
+HDFC ERGO Health,transparency,Transparency,8,-0.8125,gemini,v3,gemini-3.1-flash-lite
+HDFC ERGO Health,hospital_network,Hospital Network,4,0.0000,gemini,v3,gemini-3.1-flash-lite
+HDFC ERGO Health,app_experience,App Experience,33,-0.4121,gemini,v3,gemini-3.1-flash-lite
+HDFC ERGO Health,pricing_value,Price / Value,17,0.1353,gemini,v3,gemini-3.1-flash-lite
+ICICI Lombard Health,claims,Claims,63,-0.0087,gemini,v3,gemini-3.1-flash-lite
+ICICI Lombard Health,customer_support,Customer Support,41,0.1110,gemini,v3,gemini-3.1-flash-lite
+ICICI Lombard Health,transparency,Transparency,8,-0.4875,gemini,v3,gemini-3.1-flash-lite
+ICICI Lombard Health,hospital_network,Hospital Network,1,0.0000,gemini,v3,gemini-3.1-flash-lite
+ICICI Lombard Health,app_experience,App Experience,21,0.0286,gemini,v3,gemini-3.1-flash-lite
+ICICI Lombard Health,pricing_value,Price / Value,18,0.1500,gemini,v3,gemini-3.1-flash-lite
+Niva Bupa Health,claims,Claims,63,0.2579,gemini,v3,gemini-3.1-flash-lite
+Niva Bupa Health,customer_support,Customer Support,58,0.2526,gemini,v3,gemini-3.1-flash-lite
+Niva Bupa Health,transparency,Transparency,3,-0.8333,gemini,v3,gemini-3.1-flash-lite
+Niva Bupa Health,hospital_network,Hospital Network,4,0.4250,gemini,v3,gemini-3.1-flash-lite
+Niva Bupa Health,app_experience,App Experience,5,-0.1600,gemini,v3,gemini-3.1-flash-lite
+Niva Bupa Health,pricing_value,Price / Value,20,0.0650,gemini,v3,gemini-3.1-flash-lite
+Star Health,claims,Claims,72,0.1118,gemini,v3,gemini-3.1-flash-lite
+Star Health,customer_support,Customer Support,68,0.2515,gemini,v3,gemini-3.1-flash-lite
+Star Health,transparency,Transparency,6,-0.9083,gemini,v3,gemini-3.1-flash-lite
+Star Health,hospital_network,Hospital Network,6,0.3167,gemini,v3,gemini-3.1-flash-lite
+Star Health,app_experience,App Experience,8,-0.1688,gemini,v3,gemini-3.1-flash-lite
+Star Health,pricing_value,Price / Value,17,0.5294,gemini,v3,gemini-3.1-flash-lite

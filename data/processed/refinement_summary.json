@@ -1,0 +1,28 @@
+{
+  "raw_count": 1771,
+  "duplicates_removed": 0,
+  "unique_count": 1771,
+  "nlp_ready_count": 962,
+  "excluded_count": 809,
+  "quality_tiers": {
+    "high": 787,
+    "low": 667,
+    "medium": 317
+  },
+  "aspects": {
+    "claims": 129,
+    "vague": 705,
+    "policy_coverage": 101,
+    "mixed": 199,
+    "customer_service": 96,
+    "app_performance": 507,
+    "hospital_network": 34
+  },
+  "nlp_ready_by_company": {
+    "HDFC ERGO Health": 224,
+    "Star Health": 262,
+    "ICICI Lombard Health": 214,
+    "Care Health Insurance": 163,
+    "Niva Bupa Health": 99
+  }
+}

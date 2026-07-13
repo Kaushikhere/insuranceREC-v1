@@ -1,0 +1,6 @@
+policy_insurer_name,review_insurer_name,notes
+Care Health Insurance,Care Health Insurance,Exact match to review_baseline_frozen.csv
+HDFC ERGO Health,HDFC ERGO Health,Exact match to review_baseline_frozen.csv
+ICICI Lombard Health,ICICI Lombard Health,Exact match to review_baseline_frozen.csv
+Niva Bupa Health,Niva Bupa Health,Exact match to review_baseline_frozen.csv
+Star Health,Star Health,Exact match to review_baseline_frozen.csv

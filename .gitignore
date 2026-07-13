@@ -1,0 +1,40 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Regenerable scrape/refine logs
+data/processed/refine_mouthshut_log.txt
+data/processed/mouthshut_snippet.html
+
+# Debug / session logs
+debug-*.log
+
+# Superseded sentiment corpora (runtime uses v3)
+data/processed/gemini_review_aspect_sentiments_v2_rescored.csv
+data/processed/gemini_insurer_aspect_sentiment_v2_rescored.csv
+
+# Superseded validation export (use *_v2.csv)
+data/processed/aspect_tagging_validation_sample.csv
+
+# Frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+
+# Cursor / local
+.cursor/

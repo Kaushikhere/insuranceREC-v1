@@ -1,0 +1,74 @@
+{
+  "purpose": "External references for report/design justification only. Does not modify canonical Gemini CSVs and does not validate the recommender.",
+  "last_updated": "2026-07-09",
+  "verification_status": "IRDAI numeric values in irdai_public_benchmarks_fy2023_24.csv are NOT verified against the official handbook annexure — verify before viva citation.",
+  "design_principles": [
+    "Review sentiment (Gemini v2 signed score) drives personalized ranking in Phase 2A baseline.",
+    "Gemini confidence is diagnostic only — never ranking magnitude.",
+    "IRDAI/regulator metrics are a separate optional context layer — never blended into ranking without explicit decision and verified definitions.",
+    "Evidence gates (e.g. MIN_N) are deferred until baseline persona failure analysis justifies them."
+  ],
+  "sparse_evidence_and_ranking": [
+    {
+      "id": "bayesian-shrinkage",
+      "title": "Shrinkage and Empirical Bayes to improve inference",
+      "author": "Damien Martin",
+      "url": "https://kiwidamien.github.io/shrinkage-and-empirical-bayes-to-improve-inference.html",
+      "relevance": "Small-sample averages are unstable; shrink toward population mean reduces misleading extremes (supports MIN_N floor or optional shrinkage in Phase 2)."
+    },
+    {
+      "id": "evan-miller-star-ratings",
+      "title": "Ranking Items With Star Ratings: An Approximate Bayesian Approach",
+      "author": "Evan Miller",
+      "url": "https://www.evanmiller.org/ranking-items-with-star-ratings.html",
+      "relevance": "Classic argument: one perfect rating should not top a leaderboard; credible lower bounds need prior/sample-size awareness."
+    },
+    {
+      "id": "sparse-rec-evidence-threshold",
+      "title": "Matrix Factorization-Based Clustering for Sparse Data in Recommender Systems",
+      "publisher": "MDPI Computational Science",
+      "url": "https://www.mdpi.com/2079-3197/13/9/213",
+      "relevance": "Higher evidence thresholds improve reliability in sparse recommender settings (supports excluding n<5 or n<10 cells)."
+    },
+    {
+      "id": "review-grounded-explainable",
+      "title": "Review-Grounded Explainable Recommendation with Faithfulness Evaluation",
+      "url": "https://ejournal.ubhara.ac.id/index.php/jeecs/article/download/1679/606",
+      "relevance": "Rankings should ship with verifiable review evidence and faithfulness metrics — aligns with snippet_preview + gemini_reason outputs."
+    },
+    {
+      "id": "aspect-sparsity-aarm",
+      "title": "Attentive Aspect Modeling for Review-aware Recommendation (AARM)",
+      "url": "https://arxiv.org/abs/1811.04375",
+      "relevance": "Aspect sparsity is a known problem in review-based recommenders; motivates explicit aspect-level evidence counts."
+    }
+  ],
+  "india_insurance_transparency": [
+    {
+      "id": "irdai-health-master-circular-2024",
+      "title": "IRDAI Master Circular on Health Insurance Business",
+      "reference": "IRDAI/HLT/CIR/PRO/84/5/2024",
+      "date": "2024-05-29",
+      "url": "https://irdai.gov.in/document-detail?documentId=4942918",
+      "relevance": "Regulator mandates plain-language Customer Information Sheet (CIS), transparency, and service standards — supports showing evidence counts and limitations in UI."
+    },
+    {
+      "id": "irdai-handbook",
+      "title": "Handbook on Indian Insurance Statistics",
+      "url": "https://irdai.gov.in/handbook-of-indian-insurance",
+      "relevance": "Official public insurer operational statistics (claims paid, timelines) for external context panel."
+    },
+    {
+      "id": "irdai-policyholder-protection-2024",
+      "title": "IRDAI Master Circular on Protection of Policyholders' Interests 2024",
+      "url": "https://elpee.co.in/assets/uploads/Notice/pdf/2024_09_05_-_IRDAI_Master_Circular_on_Protection_of_Policyholders_interests_2024_%282%29.pdf",
+      "relevance": "Disclosure and grievance redressal expectations — credibility framing for multi-source review + regulator stats side-by-side."
+    }
+  ],
+  "recommended_phase2_credibility_features": [
+    "Phase 2A: pure weighted baseline first; observe persona outcomes before any evidence gate.",
+    "Show n snippets + source mix per insurer×aspect when presenting results.",
+    "Optional separate context card: IRDAI metrics from irdai_public_benchmarks_fy2023_24.csv after handbook verification.",
+    "Disclaimer: review sentiment reflects customer experience; IRDAI metrics reflect operational settlement — different constructs."
+  ]
+}

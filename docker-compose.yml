@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: insurance_postgres_dev
+    environment:
+      POSTGRES_DB: insurancedb
+      POSTGRES_USER: insurance_user
+      POSTGRES_PASSWORD: insurance_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: insurance_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:ro
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql://insurance_user:insurance_password@postgres:5432/insurancedb
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
