@@ -43,7 +43,13 @@ class FitTieApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertIn("Showing the best", data["meta"]["status_summary"])
-        self.assertIsNone(data["meta"].get("fit_tie_notice"))
+        self.assertIsNotNone(data["meta"].get("fit_tie_notice"))
+        self.assertGreaterEqual(data["meta"].get("equally_suitable_count", 0), 2)
+        self.assertGreaterEqual(len(data["meta"].get("explainability_pipeline", [])), 6)
+        self.assertIn(
+            data["meta"]["recommendation_confidence"]["level"],
+            {"HIGH", "MEDIUM", "LOW"},
+        )
         self.assertIsNotNone(data["head_to_head"])
         self.assertEqual(data["top"][0]["rank"], 1)
 
