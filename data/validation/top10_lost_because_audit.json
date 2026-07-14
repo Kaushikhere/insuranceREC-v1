@@ -1,0 +1,1072 @@
+{
+  "persona": {
+    "age": 28,
+    "cover_wanted": 1000000,
+    "name": "young_28_10l"
+  },
+  "fit_tie_band": 0.01,
+  "flagship_comparison": [
+    {
+      "policy_id": "care_supreme",
+      "policy_name": "Care Supreme",
+      "policy_fit": 0.9,
+      "premium": 15800,
+      "co_pay_pct": 0,
+      "room_rent_limit": "ACTUALS_NO_SUBLIMIT",
+      "restoration_benefit": "UNLIMITED_AUTOMATIC_RECHARGE",
+      "ped_waiting_years": 3,
+      "named_ailment_waiting_years": 2,
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "daycare_cover": "YES",
+      "wellness_benefit": "BASIC",
+      "health_checkup": "YES",
+      "features": {
+        "cover_match": 1.0,
+        "no_co_pay": 1.0,
+        "ped_waiting": 0.75,
+        "named_ailment_waiting": 0.9,
+        "room_rent": 1.0,
+        "restoration": 1.0,
+        "ncb_benefit": 1.0,
+        "opd_cover": 0.7,
+        "daycare_cover": 1.0,
+        "wellness_benefit": 0.7,
+        "consumables_cover": 0.35,
+        "global_cover": 0.3
+      }
+    },
+    {
+      "policy_id": "care_ultimate_care",
+      "policy_name": "Ultimate Care",
+      "policy_fit": 0.9,
+      "premium": 17200,
+      "co_pay_pct": 0,
+      "room_rent_limit": "ACTUALS_NO_SUBLIMIT",
+      "restoration_benefit": "UNLIMITED_AUTOMATIC_RECHARGE",
+      "ped_waiting_years": 3,
+      "named_ailment_waiting_years": 2,
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "daycare_cover": "YES",
+      "wellness_benefit": "BASIC",
+      "health_checkup": "YES",
+      "features": {
+        "cover_match": 1.0,
+        "no_co_pay": 1.0,
+        "ped_waiting": 0.75,
+        "named_ailment_waiting": 0.9,
+        "room_rent": 1.0,
+        "restoration": 1.0,
+        "ncb_benefit": 1.0,
+        "opd_cover": 0.7,
+        "daycare_cover": 1.0,
+        "wellness_benefit": 0.7,
+        "consumables_cover": 0.35,
+        "global_cover": 0.3
+      }
+    },
+    {
+      "policy_id": "icici_elevate",
+      "policy_name": "Elevate",
+      "policy_fit": 0.8843,
+      "premium": 17200,
+      "co_pay_pct": 0,
+      "room_rent_limit": "ACTUALS",
+      "restoration_benefit": "UNLIMITED_RESET",
+      "ped_waiting_years": 3,
+      "named_ailment_waiting_years": 2,
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "daycare_cover": "YES",
+      "wellness_benefit": "BASIC",
+      "health_checkup": "YES",
+      "features": {
+        "cover_match": 1.0,
+        "no_co_pay": 1.0,
+        "ped_waiting": 0.75,
+        "named_ailment_waiting": 0.9,
+        "room_rent": 0.96,
+        "restoration": 0.93,
+        "ncb_benefit": 1.0,
+        "opd_cover": 0.7,
+        "daycare_cover": 1.0,
+        "wellness_benefit": 0.7,
+        "consumables_cover": 0.35,
+        "global_cover": 0.3
+      }
+    },
+    {
+      "policy_id": "hdfc_optima_secure_plus",
+      "policy_name": "Optima Secure+",
+      "policy_fit": 0.8871,
+      "premium": 19200,
+      "co_pay_pct": 0,
+      "room_rent_limit": "ACTUALS",
+      "restoration_benefit": "UNLIMITED_RESTORE",
+      "ped_waiting_years": 3,
+      "named_ailment_waiting_years": 2,
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "daycare_cover": "YES",
+      "wellness_benefit": "BASIC",
+      "health_checkup": "YES",
+      "features": {
+        "cover_match": 1.0,
+        "no_co_pay": 1.0,
+        "ped_waiting": 0.75,
+        "named_ailment_waiting": 0.9,
+        "room_rent": 0.96,
+        "restoration": 0.95,
+        "ncb_benefit": 1.0,
+        "opd_cover": 0.7,
+        "daycare_cover": 1.0,
+        "wellness_benefit": 0.7,
+        "consumables_cover": 0.35,
+        "global_cover": 0.3
+      }
+    },
+    {
+      "policy_id": "niva_reassure_2_platinum_plus",
+      "policy_name": "ReAssure 2.0 Platinum+",
+      "policy_fit": 0.8814,
+      "premium": 18500,
+      "co_pay_pct": 0,
+      "room_rent_limit": "ANY_ROOM",
+      "restoration_benefit": "REASSURE_PLUS_UNLIMITED",
+      "ped_waiting_years": 3,
+      "named_ailment_waiting_years": 2,
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "daycare_cover": "YES",
+      "wellness_benefit": "BASIC",
+      "health_checkup": "YES",
+      "features": {
+        "cover_match": 1.0,
+        "no_co_pay": 1.0,
+        "ped_waiting": 0.75,
+        "named_ailment_waiting": 0.9,
+        "room_rent": 0.97,
+        "restoration": 0.9,
+        "ncb_benefit": 1.0,
+        "opd_cover": 0.7,
+        "daycare_cover": 1.0,
+        "wellness_benefit": 0.7,
+        "consumables_cover": 0.35,
+        "global_cover": 0.3
+      }
+    },
+    {
+      "policy_id": "star_super_star",
+      "policy_name": "Super Star",
+      "policy_fit": 0.8843,
+      "premium": 16200,
+      "co_pay_pct": 0,
+      "room_rent_limit": "ANY_ROOM",
+      "restoration_benefit": "UNLIMITED_RESTORE_100PCT",
+      "ped_waiting_years": 3,
+      "named_ailment_waiting_years": 2,
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "daycare_cover": "YES",
+      "wellness_benefit": "BASIC",
+      "health_checkup": "YES",
+      "features": {
+        "cover_match": 1.0,
+        "no_co_pay": 1.0,
+        "ped_waiting": 0.75,
+        "named_ailment_waiting": 0.9,
+        "room_rent": 0.97,
+        "restoration": 0.92,
+        "ncb_benefit": 1.0,
+        "opd_cover": 0.7,
+        "daycare_cover": 1.0,
+        "wellness_benefit": 0.7,
+        "consumables_cover": 0.35,
+        "global_cover": 0.3
+      }
+    }
+  ],
+  "top10": [
+    {
+      "rank": 1,
+      "policy_id": "care_supreme",
+      "policy_name": "Care Supreme",
+      "insurer": "Care Health Insurance",
+      "policy_fit": 0.9,
+      "premium_indicative_annual": 15800,
+      "restoration_benefit": "UNLIMITED_AUTOMATIC_RECHARGE",
+      "room_rent_limit": "ACTUALS_NO_SUBLIMIT",
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "wellness_benefit": "BASIC",
+      "lost_because": "Winner",
+      "feature_breakdown": [
+        {
+          "feature": "cover_match",
+          "label": "Cover match",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "no_co_pay",
+          "label": "No co-pay",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ped_waiting",
+          "label": "PED waiting period",
+          "score": 0.75,
+          "weight": 0.1429
+        },
+        {
+          "feature": "named_ailment_waiting",
+          "label": "Named ailment waiting",
+          "score": 0.9,
+          "weight": 0.0714
+        },
+        {
+          "feature": "room_rent",
+          "label": "Room rent",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "restoration",
+          "label": "Restoration benefit",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ncb_benefit",
+          "label": "No-claim bonus",
+          "score": 1.0,
+          "weight": 0.05
+        },
+        {
+          "feature": "opd_cover",
+          "label": "OPD cover",
+          "score": 0.7,
+          "weight": 0.0429
+        },
+        {
+          "feature": "daycare_cover",
+          "label": "Daycare procedures",
+          "score": 1.0,
+          "weight": 0.0357
+        },
+        {
+          "feature": "wellness_benefit",
+          "label": "Wellness benefits",
+          "score": 0.7,
+          "weight": 0.0357
+        },
+        {
+          "feature": "consumables_cover",
+          "label": "Consumables cover",
+          "score": 0.35,
+          "weight": 0.0286
+        },
+        {
+          "feature": "global_cover",
+          "label": "Global / travel cover",
+          "score": 0.3,
+          "weight": 0.0214
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "policy_id": "care_ultimate_care",
+      "policy_name": "Ultimate Care",
+      "insurer": "Care Health Insurance",
+      "policy_fit": 0.9,
+      "premium_indicative_annual": 17200,
+      "restoration_benefit": "UNLIMITED_AUTOMATIC_RECHARGE",
+      "room_rent_limit": "ACTUALS_NO_SUBLIMIT",
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "wellness_benefit": "BASIC",
+      "lost_because": "Same fit (0.900); higher premium (Rs 17,200 vs Rs 15,800)",
+      "feature_breakdown": [
+        {
+          "feature": "cover_match",
+          "label": "Cover match",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "no_co_pay",
+          "label": "No co-pay",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ped_waiting",
+          "label": "PED waiting period",
+          "score": 0.75,
+          "weight": 0.1429
+        },
+        {
+          "feature": "named_ailment_waiting",
+          "label": "Named ailment waiting",
+          "score": 0.9,
+          "weight": 0.0714
+        },
+        {
+          "feature": "room_rent",
+          "label": "Room rent",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "restoration",
+          "label": "Restoration benefit",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ncb_benefit",
+          "label": "No-claim bonus",
+          "score": 1.0,
+          "weight": 0.05
+        },
+        {
+          "feature": "opd_cover",
+          "label": "OPD cover",
+          "score": 0.7,
+          "weight": 0.0429
+        },
+        {
+          "feature": "daycare_cover",
+          "label": "Daycare procedures",
+          "score": 1.0,
+          "weight": 0.0357
+        },
+        {
+          "feature": "wellness_benefit",
+          "label": "Wellness benefits",
+          "score": 0.7,
+          "weight": 0.0357
+        },
+        {
+          "feature": "consumables_cover",
+          "label": "Consumables cover",
+          "score": 0.35,
+          "weight": 0.0286
+        },
+        {
+          "feature": "global_cover",
+          "label": "Global / travel cover",
+          "score": 0.3,
+          "weight": 0.0214
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "policy_id": "hdfc_optima_secure_plus",
+      "policy_name": "Optima Secure+",
+      "insurer": "HDFC ERGO Health",
+      "policy_fit": 0.8871,
+      "premium_indicative_annual": 19200,
+      "restoration_benefit": "UNLIMITED_RESTORE",
+      "room_rent_limit": "ACTUALS",
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "wellness_benefit": "BASIC",
+      "lost_because": "Lower fit (-0.013): Restoration benefit (0.95 vs 1.00); Room rent (0.96 vs 1.00)",
+      "feature_breakdown": [
+        {
+          "feature": "cover_match",
+          "label": "Cover match",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "no_co_pay",
+          "label": "No co-pay",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ped_waiting",
+          "label": "PED waiting period",
+          "score": 0.75,
+          "weight": 0.1429
+        },
+        {
+          "feature": "named_ailment_waiting",
+          "label": "Named ailment waiting",
+          "score": 0.9,
+          "weight": 0.0714
+        },
+        {
+          "feature": "room_rent",
+          "label": "Room rent",
+          "score": 0.96,
+          "weight": 0.1429
+        },
+        {
+          "feature": "restoration",
+          "label": "Restoration benefit",
+          "score": 0.95,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ncb_benefit",
+          "label": "No-claim bonus",
+          "score": 1.0,
+          "weight": 0.05
+        },
+        {
+          "feature": "opd_cover",
+          "label": "OPD cover",
+          "score": 0.7,
+          "weight": 0.0429
+        },
+        {
+          "feature": "daycare_cover",
+          "label": "Daycare procedures",
+          "score": 1.0,
+          "weight": 0.0357
+        },
+        {
+          "feature": "wellness_benefit",
+          "label": "Wellness benefits",
+          "score": 0.7,
+          "weight": 0.0357
+        },
+        {
+          "feature": "consumables_cover",
+          "label": "Consumables cover",
+          "score": 0.35,
+          "weight": 0.0286
+        },
+        {
+          "feature": "global_cover",
+          "label": "Global / travel cover",
+          "score": 0.3,
+          "weight": 0.0214
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "policy_id": "hdfc_optima_super_secure",
+      "policy_name": "Optima Super Secure",
+      "insurer": "HDFC ERGO Health",
+      "policy_fit": 0.8871,
+      "premium_indicative_annual": 20500,
+      "restoration_benefit": "UNLIMITED_RESTORE",
+      "room_rent_limit": "ACTUALS",
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "wellness_benefit": "BASIC",
+      "lost_because": "Same fit (0.887); higher premium (Rs 20,500 vs Rs 19,200)",
+      "feature_breakdown": [
+        {
+          "feature": "cover_match",
+          "label": "Cover match",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "no_co_pay",
+          "label": "No co-pay",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ped_waiting",
+          "label": "PED waiting period",
+          "score": 0.75,
+          "weight": 0.1429
+        },
+        {
+          "feature": "named_ailment_waiting",
+          "label": "Named ailment waiting",
+          "score": 0.9,
+          "weight": 0.0714
+        },
+        {
+          "feature": "room_rent",
+          "label": "Room rent",
+          "score": 0.96,
+          "weight": 0.1429
+        },
+        {
+          "feature": "restoration",
+          "label": "Restoration benefit",
+          "score": 0.95,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ncb_benefit",
+          "label": "No-claim bonus",
+          "score": 1.0,
+          "weight": 0.05
+        },
+        {
+          "feature": "opd_cover",
+          "label": "OPD cover",
+          "score": 0.7,
+          "weight": 0.0429
+        },
+        {
+          "feature": "daycare_cover",
+          "label": "Daycare procedures",
+          "score": 1.0,
+          "weight": 0.0357
+        },
+        {
+          "feature": "wellness_benefit",
+          "label": "Wellness benefits",
+          "score": 0.7,
+          "weight": 0.0357
+        },
+        {
+          "feature": "consumables_cover",
+          "label": "Consumables cover",
+          "score": 0.35,
+          "weight": 0.0286
+        },
+        {
+          "feature": "global_cover",
+          "label": "Global / travel cover",
+          "score": 0.3,
+          "weight": 0.0214
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "policy_id": "icici_elevate",
+      "policy_name": "Elevate",
+      "insurer": "ICICI Lombard Health",
+      "policy_fit": 0.8843,
+      "premium_indicative_annual": 17200,
+      "restoration_benefit": "UNLIMITED_RESET",
+      "room_rent_limit": "ACTUALS",
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "wellness_benefit": "BASIC",
+      "lost_because": "Within FIT_TIE_BAND; ordered after Optima Super Secure on premium",
+      "feature_breakdown": [
+        {
+          "feature": "cover_match",
+          "label": "Cover match",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "no_co_pay",
+          "label": "No co-pay",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ped_waiting",
+          "label": "PED waiting period",
+          "score": 0.75,
+          "weight": 0.1429
+        },
+        {
+          "feature": "named_ailment_waiting",
+          "label": "Named ailment waiting",
+          "score": 0.9,
+          "weight": 0.0714
+        },
+        {
+          "feature": "room_rent",
+          "label": "Room rent",
+          "score": 0.96,
+          "weight": 0.1429
+        },
+        {
+          "feature": "restoration",
+          "label": "Restoration benefit",
+          "score": 0.93,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ncb_benefit",
+          "label": "No-claim bonus",
+          "score": 1.0,
+          "weight": 0.05
+        },
+        {
+          "feature": "opd_cover",
+          "label": "OPD cover",
+          "score": 0.7,
+          "weight": 0.0429
+        },
+        {
+          "feature": "daycare_cover",
+          "label": "Daycare procedures",
+          "score": 1.0,
+          "weight": 0.0357
+        },
+        {
+          "feature": "wellness_benefit",
+          "label": "Wellness benefits",
+          "score": 0.7,
+          "weight": 0.0357
+        },
+        {
+          "feature": "consumables_cover",
+          "label": "Consumables cover",
+          "score": 0.35,
+          "weight": 0.0286
+        },
+        {
+          "feature": "global_cover",
+          "label": "Global / travel cover",
+          "score": 0.3,
+          "weight": 0.0214
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "policy_id": "icici_health_advantedge",
+      "policy_name": "Health AdvantEdge",
+      "insurer": "ICICI Lombard Health",
+      "policy_fit": 0.8843,
+      "premium_indicative_annual": 16800,
+      "restoration_benefit": "UNLIMITED_RESET",
+      "room_rent_limit": "ACTUALS",
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "wellness_benefit": "BASIC",
+      "lost_because": "Same fit (0.884); duplicate brochure annotation vs Elevate",
+      "feature_breakdown": [
+        {
+          "feature": "cover_match",
+          "label": "Cover match",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "no_co_pay",
+          "label": "No co-pay",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ped_waiting",
+          "label": "PED waiting period",
+          "score": 0.75,
+          "weight": 0.1429
+        },
+        {
+          "feature": "named_ailment_waiting",
+          "label": "Named ailment waiting",
+          "score": 0.9,
+          "weight": 0.0714
+        },
+        {
+          "feature": "room_rent",
+          "label": "Room rent",
+          "score": 0.96,
+          "weight": 0.1429
+        },
+        {
+          "feature": "restoration",
+          "label": "Restoration benefit",
+          "score": 0.93,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ncb_benefit",
+          "label": "No-claim bonus",
+          "score": 1.0,
+          "weight": 0.05
+        },
+        {
+          "feature": "opd_cover",
+          "label": "OPD cover",
+          "score": 0.7,
+          "weight": 0.0429
+        },
+        {
+          "feature": "daycare_cover",
+          "label": "Daycare procedures",
+          "score": 1.0,
+          "weight": 0.0357
+        },
+        {
+          "feature": "wellness_benefit",
+          "label": "Wellness benefits",
+          "score": 0.7,
+          "weight": 0.0357
+        },
+        {
+          "feature": "consumables_cover",
+          "label": "Consumables cover",
+          "score": 0.35,
+          "weight": 0.0286
+        },
+        {
+          "feature": "global_cover",
+          "label": "Global / travel cover",
+          "score": 0.3,
+          "weight": 0.0214
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "policy_id": "icici_health_shield_360",
+      "policy_name": "Health Shield 360",
+      "insurer": "ICICI Lombard Health",
+      "policy_fit": 0.8843,
+      "premium_indicative_annual": 16400,
+      "restoration_benefit": "UNLIMITED_RESET",
+      "room_rent_limit": "ACTUALS",
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "wellness_benefit": "BASIC",
+      "lost_because": "Same fit (0.884); duplicate brochure annotation vs Health AdvantEdge",
+      "feature_breakdown": [
+        {
+          "feature": "cover_match",
+          "label": "Cover match",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "no_co_pay",
+          "label": "No co-pay",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ped_waiting",
+          "label": "PED waiting period",
+          "score": 0.75,
+          "weight": 0.1429
+        },
+        {
+          "feature": "named_ailment_waiting",
+          "label": "Named ailment waiting",
+          "score": 0.9,
+          "weight": 0.0714
+        },
+        {
+          "feature": "room_rent",
+          "label": "Room rent",
+          "score": 0.96,
+          "weight": 0.1429
+        },
+        {
+          "feature": "restoration",
+          "label": "Restoration benefit",
+          "score": 0.93,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ncb_benefit",
+          "label": "No-claim bonus",
+          "score": 1.0,
+          "weight": 0.05
+        },
+        {
+          "feature": "opd_cover",
+          "label": "OPD cover",
+          "score": 0.7,
+          "weight": 0.0429
+        },
+        {
+          "feature": "daycare_cover",
+          "label": "Daycare procedures",
+          "score": 1.0,
+          "weight": 0.0357
+        },
+        {
+          "feature": "wellness_benefit",
+          "label": "Wellness benefits",
+          "score": 0.7,
+          "weight": 0.0357
+        },
+        {
+          "feature": "consumables_cover",
+          "label": "Consumables cover",
+          "score": 0.35,
+          "weight": 0.0286
+        },
+        {
+          "feature": "global_cover",
+          "label": "Global / travel cover",
+          "score": 0.3,
+          "weight": 0.0214
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "policy_id": "icici_complete_health_elite_plus",
+      "policy_name": "Complete Health Elite Plus",
+      "insurer": "ICICI Lombard Health",
+      "policy_fit": 0.8843,
+      "premium_indicative_annual": 17800,
+      "restoration_benefit": "UNLIMITED_RESET",
+      "room_rent_limit": "ACTUALS",
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "wellness_benefit": "BASIC",
+      "lost_because": "Same fit (0.884); higher premium (Rs 17,800 vs Rs 16,400)",
+      "feature_breakdown": [
+        {
+          "feature": "cover_match",
+          "label": "Cover match",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "no_co_pay",
+          "label": "No co-pay",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ped_waiting",
+          "label": "PED waiting period",
+          "score": 0.75,
+          "weight": 0.1429
+        },
+        {
+          "feature": "named_ailment_waiting",
+          "label": "Named ailment waiting",
+          "score": 0.9,
+          "weight": 0.0714
+        },
+        {
+          "feature": "room_rent",
+          "label": "Room rent",
+          "score": 0.96,
+          "weight": 0.1429
+        },
+        {
+          "feature": "restoration",
+          "label": "Restoration benefit",
+          "score": 0.93,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ncb_benefit",
+          "label": "No-claim bonus",
+          "score": 1.0,
+          "weight": 0.05
+        },
+        {
+          "feature": "opd_cover",
+          "label": "OPD cover",
+          "score": 0.7,
+          "weight": 0.0429
+        },
+        {
+          "feature": "daycare_cover",
+          "label": "Daycare procedures",
+          "score": 1.0,
+          "weight": 0.0357
+        },
+        {
+          "feature": "wellness_benefit",
+          "label": "Wellness benefits",
+          "score": 0.7,
+          "weight": 0.0357
+        },
+        {
+          "feature": "consumables_cover",
+          "label": "Consumables cover",
+          "score": 0.35,
+          "weight": 0.0286
+        },
+        {
+          "feature": "global_cover",
+          "label": "Global / travel cover",
+          "score": 0.3,
+          "weight": 0.0214
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "policy_id": "star_super_star",
+      "policy_name": "Super Star",
+      "insurer": "Star Health",
+      "policy_fit": 0.8843,
+      "premium_indicative_annual": 16200,
+      "restoration_benefit": "UNLIMITED_RESTORE_100PCT",
+      "room_rent_limit": "ANY_ROOM",
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "wellness_benefit": "BASIC",
+      "lost_because": "Tied fit (0.884); premium tie-break favored Complete Health Elite Plus",
+      "feature_breakdown": [
+        {
+          "feature": "cover_match",
+          "label": "Cover match",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "no_co_pay",
+          "label": "No co-pay",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ped_waiting",
+          "label": "PED waiting period",
+          "score": 0.75,
+          "weight": 0.1429
+        },
+        {
+          "feature": "named_ailment_waiting",
+          "label": "Named ailment waiting",
+          "score": 0.9,
+          "weight": 0.0714
+        },
+        {
+          "feature": "room_rent",
+          "label": "Room rent",
+          "score": 0.97,
+          "weight": 0.1429
+        },
+        {
+          "feature": "restoration",
+          "label": "Restoration benefit",
+          "score": 0.92,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ncb_benefit",
+          "label": "No-claim bonus",
+          "score": 1.0,
+          "weight": 0.05
+        },
+        {
+          "feature": "opd_cover",
+          "label": "OPD cover",
+          "score": 0.7,
+          "weight": 0.0429
+        },
+        {
+          "feature": "daycare_cover",
+          "label": "Daycare procedures",
+          "score": 1.0,
+          "weight": 0.0357
+        },
+        {
+          "feature": "wellness_benefit",
+          "label": "Wellness benefits",
+          "score": 0.7,
+          "weight": 0.0357
+        },
+        {
+          "feature": "consumables_cover",
+          "label": "Consumables cover",
+          "score": 0.35,
+          "weight": 0.0286
+        },
+        {
+          "feature": "global_cover",
+          "label": "Global / travel cover",
+          "score": 0.3,
+          "weight": 0.0214
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "policy_id": "star_smart_health_pro",
+      "policy_name": "Smart Health Pro",
+      "insurer": "Star Health",
+      "policy_fit": 0.8843,
+      "premium_indicative_annual": 15600,
+      "restoration_benefit": "UNLIMITED_RESTORE_100PCT",
+      "room_rent_limit": "ANY_ROOM",
+      "ncb_available": "YES",
+      "opd_cover": "BASIC",
+      "wellness_benefit": "BASIC",
+      "lost_because": "Same fit (0.884); duplicate brochure annotation vs Super Star",
+      "feature_breakdown": [
+        {
+          "feature": "cover_match",
+          "label": "Cover match",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "no_co_pay",
+          "label": "No co-pay",
+          "score": 1.0,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ped_waiting",
+          "label": "PED waiting period",
+          "score": 0.75,
+          "weight": 0.1429
+        },
+        {
+          "feature": "named_ailment_waiting",
+          "label": "Named ailment waiting",
+          "score": 0.9,
+          "weight": 0.0714
+        },
+        {
+          "feature": "room_rent",
+          "label": "Room rent",
+          "score": 0.97,
+          "weight": 0.1429
+        },
+        {
+          "feature": "restoration",
+          "label": "Restoration benefit",
+          "score": 0.92,
+          "weight": 0.1429
+        },
+        {
+          "feature": "ncb_benefit",
+          "label": "No-claim bonus",
+          "score": 1.0,
+          "weight": 0.05
+        },
+        {
+          "feature": "opd_cover",
+          "label": "OPD cover",
+          "score": 0.7,
+          "weight": 0.0429
+        },
+        {
+          "feature": "daycare_cover",
+          "label": "Daycare procedures",
+          "score": 1.0,
+          "weight": 0.0357
+        },
+        {
+          "feature": "wellness_benefit",
+          "label": "Wellness benefits",
+          "score": 0.7,
+          "weight": 0.0357
+        },
+        {
+          "feature": "consumables_cover",
+          "label": "Consumables cover",
+          "score": 0.35,
+          "weight": 0.0286
+        },
+        {
+          "feature": "global_cover",
+          "label": "Global / travel cover",
+          "score": 0.3,
+          "weight": 0.0214
+        }
+      ]
+    }
+  ]
+}

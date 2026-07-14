@@ -1,0 +1,553 @@
+{
+  "schema_version": "persona_tiebreak_audit_v2",
+  "fit_tie_band": 0.01,
+  "ranking_mode": "hierarchical_premium_then_experience_exact_ties",
+  "persona_count": 20,
+  "eligible_count": 20,
+  "policy_fit_decided": 20,
+  "hierarchical_changed_winner": 0,
+  "experience_changed_winner": 0,
+  "tie_break_applied_count": 0,
+  "personas": [
+    {
+      "persona": "young_25_10l",
+      "description": "25yo, \u20b910L cover, balanced",
+      "age": 25,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "young_28_10l",
+      "description": "28yo, \u20b910L cover, balanced",
+      "age": 28,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "young_30_5l",
+      "description": "30yo, \u20b95L cover, balanced",
+      "age": 30,
+      "cover_wanted": 500000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "young_28_12l",
+      "description": "28yo, \u20b912L cover, balanced",
+      "age": 28,
+      "cover_wanted": 1200000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9248,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9248,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "young_33_20l",
+      "description": "33yo, \u20b920L cover, balanced",
+      "age": 33,
+      "cover_wanted": 2000000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "icici_elevate",
+        "policy_name": "Elevate",
+        "insurer": "ICICI Lombard Health",
+        "policy_fit": 0.9444,
+        "premium_indicative_annual": 17200
+      },
+      "final_winner": {
+        "policy_id": "icici_elevate",
+        "policy_name": "Elevate",
+        "insurer": "ICICI Lombard Health",
+        "policy_fit": 0.9444,
+        "premium_indicative_annual": 17200,
+        "experience_score": -0.04131999999999999
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "high_cover_28_50l",
+      "description": "28yo, \u20b950L cover, balanced",
+      "age": 28,
+      "cover_wanted": 5000000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "mid_40_10l",
+      "description": "40yo, \u20b910L cover, balanced",
+      "age": 40,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "mid_45_20l",
+      "description": "45yo, \u20b920L cover, balanced",
+      "age": 45,
+      "cover_wanted": 2000000,
+      "eligible_count": 30,
+      "fit_winner": {
+        "policy_id": "icici_elevate",
+        "policy_name": "Elevate",
+        "insurer": "ICICI Lombard Health",
+        "policy_fit": 0.9444,
+        "premium_indicative_annual": 17200
+      },
+      "final_winner": {
+        "policy_id": "icici_elevate",
+        "policy_name": "Elevate",
+        "insurer": "ICICI Lombard Health",
+        "policy_fit": 0.9444,
+        "premium_indicative_annual": 17200,
+        "experience_score": -0.04131999999999999
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "mid_50_25l",
+      "description": "50yo, \u20b925L cover, balanced",
+      "age": 50,
+      "cover_wanted": 2500000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "family_32_15l",
+      "description": "32yo parent, \u20b915L cover",
+      "age": 32,
+      "cover_wanted": 1500000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "low_cover_45_5l",
+      "description": "45yo, \u20b95L cover",
+      "age": 45,
+      "cover_wanted": 500000,
+      "eligible_count": 30,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "senior_58_10l",
+      "description": "58yo, \u20b910L cover",
+      "age": 58,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "senior_62_10l",
+      "description": "62yo, \u20b910L cover (HDFC/Young Star out)",
+      "age": 62,
+      "cover_wanted": 1000000,
+      "eligible_count": 30,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "senior_55_15l",
+      "description": "55yo, \u20b915L cover",
+      "age": 55,
+      "cover_wanted": 1500000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "claims_heavy_28_12l",
+      "description": "Claims-focused user",
+      "age": 28,
+      "cover_wanted": 1200000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9248,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9248,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.16966250000000002
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "hospital_heavy_28_10l",
+      "description": "Hospital network focus",
+      "age": 28,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "app_heavy_32_10l",
+      "description": "App experience focus",
+      "age": 32,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.0420125
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "pricing_heavy_35_10l",
+      "description": "Price/value focus",
+      "age": 35,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.24741249999999998
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "support_heavy_28_10l",
+      "description": "Customer support focus",
+      "age": 28,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.18701249999999997
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    },
+    {
+      "persona": "transparency_heavy_40_10l",
+      "description": "Transparency focus",
+      "age": 40,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "fit_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800
+      },
+      "final_winner": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9549,
+        "premium_indicative_annual": 15800,
+        "experience_score": 0.161525
+      },
+      "hierarchical_changed_winner": false,
+      "experience_changed_winner": false,
+      "tie_break_applied": false,
+      "api_matches": true,
+      "verdict": "policy_fit_decided"
+    }
+  ]
+}

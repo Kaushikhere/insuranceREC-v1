@@ -1,0 +1,592 @@
+{
+  "schema_version": "persona_top3_audit_v1",
+  "fit_tie_band": 0.01,
+  "persona_count": 20,
+  "first_place_counts": {
+    "care_supreme": 14,
+    "hdfc_optima_secure_plus": 2,
+    "star_health_premier": 4
+  },
+  "personas": [
+    {
+      "persona": "young_25_10l",
+      "description": "25yo, \u20b910L cover, balanced",
+      "age": 25,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      }
+    },
+    {
+      "persona": "young_28_10l",
+      "description": "28yo, \u20b910L cover, balanced",
+      "age": 28,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      }
+    },
+    {
+      "persona": "young_30_5l",
+      "description": "30yo, \u20b95L cover, balanced",
+      "age": 30,
+      "cover_wanted": 500000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "icici_elevate",
+        "policy_name": "Elevate",
+        "insurer": "ICICI Lombard Health",
+        "policy_fit": 0.8843,
+        "premium_indicative_annual": 17200
+      }
+    },
+    {
+      "persona": "young_28_12l",
+      "description": "28yo, \u20b912L cover, balanced",
+      "age": 28,
+      "cover_wanted": 1200000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.8714,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.8714,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8586,
+        "premium_indicative_annual": 19200
+      }
+    },
+    {
+      "persona": "young_33_20l",
+      "description": "33yo, \u20b920L cover, balanced",
+      "age": 33,
+      "cover_wanted": 2000000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      },
+      "second": {
+        "policy_id": "hdfc_optima_super_secure",
+        "policy_name": "Optima Super Secure",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 20500
+      },
+      "third": {
+        "policy_id": "star_smart_health_pro",
+        "policy_name": "Smart Health Pro",
+        "insurer": "Star Health",
+        "policy_fit": 0.8843,
+        "premium_indicative_annual": 15600
+      }
+    },
+    {
+      "persona": "high_cover_28_50l",
+      "description": "28yo, \u20b950L cover, balanced",
+      "age": 28,
+      "cover_wanted": 5000000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      }
+    },
+    {
+      "persona": "mid_40_10l",
+      "description": "40yo, \u20b910L cover, balanced",
+      "age": 40,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      }
+    },
+    {
+      "persona": "mid_45_20l",
+      "description": "45yo, \u20b920L cover, balanced",
+      "age": 45,
+      "cover_wanted": 2000000,
+      "eligible_count": 30,
+      "excluded_count": 21,
+      "first": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      },
+      "second": {
+        "policy_id": "hdfc_optima_super_secure",
+        "policy_name": "Optima Super Secure",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 20500
+      },
+      "third": {
+        "policy_id": "star_smart_health_pro",
+        "policy_name": "Smart Health Pro",
+        "insurer": "Star Health",
+        "policy_fit": 0.8843,
+        "premium_indicative_annual": 15600
+      }
+    },
+    {
+      "persona": "mid_50_25l",
+      "description": "50yo, \u20b925L cover, balanced",
+      "age": 50,
+      "cover_wanted": 2500000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "star_health_premier",
+        "policy_name": "Health Premier",
+        "insurer": "Star Health",
+        "policy_fit": 0.9079,
+        "premium_indicative_annual": 19800
+      },
+      "second": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "third": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      }
+    },
+    {
+      "persona": "family_32_15l",
+      "description": "32yo parent, \u20b915L cover",
+      "age": 32,
+      "cover_wanted": 1500000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      }
+    },
+    {
+      "persona": "low_cover_45_5l",
+      "description": "45yo, \u20b95L cover",
+      "age": 45,
+      "cover_wanted": 500000,
+      "eligible_count": 30,
+      "excluded_count": 21,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "icici_elevate",
+        "policy_name": "Elevate",
+        "insurer": "ICICI Lombard Health",
+        "policy_fit": 0.8843,
+        "premium_indicative_annual": 17200
+      }
+    },
+    {
+      "persona": "senior_58_10l",
+      "description": "58yo, \u20b910L cover",
+      "age": 58,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "star_health_premier",
+        "policy_name": "Health Premier",
+        "insurer": "Star Health",
+        "policy_fit": 0.9079,
+        "premium_indicative_annual": 19800
+      },
+      "second": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "third": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      }
+    },
+    {
+      "persona": "senior_62_10l",
+      "description": "62yo, \u20b910L cover (HDFC/Young Star out)",
+      "age": 62,
+      "cover_wanted": 1000000,
+      "eligible_count": 30,
+      "excluded_count": 21,
+      "first": {
+        "policy_id": "star_health_premier",
+        "policy_name": "Health Premier",
+        "insurer": "Star Health",
+        "policy_fit": 0.9079,
+        "premium_indicative_annual": 19800
+      },
+      "second": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "third": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      }
+    },
+    {
+      "persona": "senior_55_15l",
+      "description": "55yo, \u20b915L cover",
+      "age": 55,
+      "cover_wanted": 1500000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "star_health_premier",
+        "policy_name": "Health Premier",
+        "insurer": "Star Health",
+        "policy_fit": 0.9079,
+        "premium_indicative_annual": 19800
+      },
+      "second": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "third": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      }
+    },
+    {
+      "persona": "claims_heavy_28_12l",
+      "description": "Claims-focused user",
+      "age": 28,
+      "cover_wanted": 1200000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.8714,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.8714,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8586,
+        "premium_indicative_annual": 19200
+      }
+    },
+    {
+      "persona": "hospital_heavy_28_10l",
+      "description": "Hospital network focus",
+      "age": 28,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      }
+    },
+    {
+      "persona": "app_heavy_32_10l",
+      "description": "App experience focus",
+      "age": 32,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      }
+    },
+    {
+      "persona": "pricing_heavy_35_10l",
+      "description": "Price/value focus",
+      "age": 35,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      }
+    },
+    {
+      "persona": "support_heavy_28_10l",
+      "description": "Customer support focus",
+      "age": 28,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      }
+    },
+    {
+      "persona": "transparency_heavy_40_10l",
+      "description": "Transparency focus",
+      "age": 40,
+      "cover_wanted": 1000000,
+      "eligible_count": 31,
+      "excluded_count": 20,
+      "first": {
+        "policy_id": "care_supreme",
+        "policy_name": "Care Supreme",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 15800
+      },
+      "second": {
+        "policy_id": "care_ultimate_care",
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.9,
+        "premium_indicative_annual": 17200
+      },
+      "third": {
+        "policy_id": "hdfc_optima_secure_plus",
+        "policy_name": "Optima Secure+",
+        "insurer": "HDFC ERGO Health",
+        "policy_fit": 0.8871,
+        "premium_indicative_annual": 19200
+      }
+    }
+  ]
+}

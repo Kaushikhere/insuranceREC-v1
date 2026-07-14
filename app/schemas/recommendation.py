@@ -14,17 +14,18 @@ from pydantic import BaseModel, Field, field_validator
 from app.constants.canonical_aspects import CANONICAL_ASPECT_LABELS, CanonicalAspect
 
 VALID_ASPECT_KEYS = frozenset(a.value for a in CanonicalAspect)
+EXPERIENCE_WEIGHT_MAX = 5.0
 
 
 class ExperienceWeightsInput(BaseModel):
     """Optional per-aspect weights for insurer experience tie-break."""
 
-    claims: float = Field(default=1.0, ge=0.0, le=10.0)
-    customer_support: float = Field(default=1.0, ge=0.0, le=10.0)
-    transparency: float = Field(default=1.0, ge=0.0, le=10.0)
-    hospital_network: float = Field(default=1.0, ge=0.0, le=10.0)
-    app_experience: float = Field(default=1.0, ge=0.0, le=10.0)
-    pricing_value: float = Field(default=1.0, ge=0.0, le=10.0)
+    claims: float = Field(default=1.0, ge=0.0, le=EXPERIENCE_WEIGHT_MAX)
+    customer_support: float = Field(default=1.0, ge=0.0, le=EXPERIENCE_WEIGHT_MAX)
+    transparency: float = Field(default=1.0, ge=0.0, le=EXPERIENCE_WEIGHT_MAX)
+    hospital_network: float = Field(default=1.0, ge=0.0, le=EXPERIENCE_WEIGHT_MAX)
+    app_experience: float = Field(default=1.0, ge=0.0, le=EXPERIENCE_WEIGHT_MAX)
+    pricing_value: float = Field(default=1.0, ge=0.0, le=EXPERIENCE_WEIGHT_MAX)
 
     def to_canonical_dict(self) -> dict[CanonicalAspect, float]:
         return {
@@ -64,6 +65,13 @@ class PolicySummary(BaseModel):
     room_rent_limit: str
     restoration_benefit: str
     source_url: str | None = None
+    ncb_available: str = "UNKNOWN"
+    opd_cover: str = "UNKNOWN"
+    daycare_cover: str = "UNKNOWN"
+    wellness_benefit: str = "UNKNOWN"
+    health_checkup: str = "UNKNOWN"
+    consumables_cover: str = "UNKNOWN"
+    global_cover: str = "UNKNOWN"
 
 
 class FeatureScoreView(BaseModel):
@@ -118,6 +126,7 @@ class PolicyDisplayView(BaseModel):
     source_label: str
     review_snippets: list[ReviewSnippetView]
     rank_label: str | None = None
+    brochure_benefits: list[str] = Field(default_factory=list)
 
 
 class HeadToHeadView(BaseModel):
@@ -173,6 +182,10 @@ class PolicyRecommendationView(BaseModel):
     equally_suitable: bool = False
     fit_tier_peer_count: int = 1
     display: PolicyDisplayView | None = None
+    lost_because: str | None = None
+    lost_because_label: str | None = None
+    similar_brochure_to: str | None = None
+    is_duplicate_profile: bool = False
 
 
 class ExcludedPolicyViewModel(BaseModel):
@@ -182,6 +195,19 @@ class ExcludedPolicyViewModel(BaseModel):
     excluded_reason: str
     excluded_reason_label: str | None = None
     budget_status: Literal["WITHIN_BUDGET", "OVER_BUDGET", "UNKNOWN"]
+
+
+class WhyNotEntryView(BaseModel):
+    rank: int
+    policy_id: str
+    policy_name: str
+    insurer: str
+    policy_fit: float
+    lost_because: str
+    lost_because_label: str
+    similar_brochure_to: str | None = None
+    is_duplicate_profile: bool = False
+    in_top: bool = False
 
 
 class RecommendMeta(BaseModel):
@@ -205,6 +231,7 @@ class RecommendMeta(BaseModel):
     recommendation_confidence: RecommendationConfidenceView | None = None
     regulator_facts: list["RegulatorFactView"] = Field(default_factory=list)
     regulator_disclaimer: str | None = None
+    trust_disclaimer: str | None = None
 
 
 class RecommendResponse(BaseModel):
@@ -214,6 +241,7 @@ class RecommendResponse(BaseModel):
     top: list[PolicyRecommendationView]
     rankings: list[PolicyRecommendationView]
     excluded: list[ExcludedPolicyViewModel]
+    why_not: list[WhyNotEntryView] = Field(default_factory=list)
 
 
 class CompareRequest(BaseModel):
@@ -251,6 +279,9 @@ class RecommendOptionsResponse(BaseModel):
     default_top_n: int
     presentation_modes: list[str] = ["demo", "developer"]
     sparse_max_n: int = 5
+    catalog_total: int = 0
+    catalog_core: int = 0
+    engine_version: str = "v2-phase1"
     regulator_facts: list["RegulatorFactView"] = Field(default_factory=list)
     regulator_disclaimer: str | None = None
 

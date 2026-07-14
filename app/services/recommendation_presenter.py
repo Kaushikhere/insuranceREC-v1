@@ -18,6 +18,7 @@ from app.schemas.recommendation import (
     PolicyComparisonView,
     PolicyDisplayView,
     PolicyRecommendationView,
+    PolicySummary,
     ReviewSnippetView,
 )
 
@@ -78,7 +79,15 @@ EXCLUDED_LABELS: dict[str, str] = {
     "insufficient_cover": "Cover amount not available on this plan",
     "over_budget": "Premium above your budget",
     "premium_unknown_strict": "Premium unknown (strict budget mode)",
+    "specialized_product": "Specialized product (not in default core shortlist)",
 }
+
+TRUST_DISCLAIMER = (
+    "This is a comparison helper, not purchase advice. "
+    "Rankings use base-plan brochure features across a finite catalog "
+    "(~51 policies). Premiums are indicative estimates for a reference profile "
+    "(typically age 28, ₹10L), not live quotes. Optional riders are not scored."
+)
 
 
 def humanize_room_rent(code: str) -> str:
@@ -154,6 +163,91 @@ def ped_label(years: int) -> str:
     return f"{years}-year wait for pre-existing diseases"
 
 
+def humanize_ncb(tier: str) -> str | None:
+    normalized = (tier or "UNKNOWN").strip().upper()
+    if normalized == "YES":
+        return "NCB / cumulative bonus"
+    if normalized == "LIMITED":
+        return "Limited NCB"
+    if normalized == "NO":
+        return "No NCB in base plan"
+    return None
+
+
+def humanize_opd(tier: str) -> str | None:
+    normalized = (tier or "UNKNOWN").strip().upper()
+    if normalized == "ENHANCED":
+        return "Enhanced OPD cover"
+    if normalized == "BASIC":
+        return "OPD cover (basic)"
+    if normalized == "NONE":
+        return "No OPD in base plan"
+    return None
+
+
+def humanize_wellness(tier: str) -> str | None:
+    normalized = (tier or "UNKNOWN").strip().upper()
+    if normalized == "ENHANCED":
+        return "Enhanced wellness benefits"
+    if normalized == "BASIC":
+        return "Wellness benefits"
+    if normalized == "NONE":
+        return "No wellness pack"
+    return None
+
+
+def humanize_daycare(tier: str) -> str | None:
+    normalized = (tier or "UNKNOWN").strip().upper()
+    if normalized == "YES":
+        return "Daycare procedures covered"
+    if normalized == "NO":
+        return "No daycare cover"
+    return None
+
+
+def humanize_health_checkup(tier: str) -> str | None:
+    normalized = (tier or "UNKNOWN").strip().upper()
+    if normalized == "YES":
+        return "Annual health checkup"
+    if normalized == "NO":
+        return "No health checkup benefit"
+    return None
+
+
+def humanize_consumables(tier: str) -> str | None:
+    normalized = (tier or "UNKNOWN").strip().upper()
+    if normalized == "YES":
+        return "Consumables covered"
+    if normalized == "NO":
+        return "No consumables cover in base"
+    return None
+
+
+def humanize_global_cover(tier: str) -> str | None:
+    normalized = (tier or "UNKNOWN").strip().upper()
+    if normalized == "YES":
+        return "Global / travel hospitalisation cover"
+    if normalized == "NO":
+        return "India-only hospital cover"
+    return None
+
+
+def build_brochure_benefit_labels(policy: PolicySummary) -> list[str]:
+    labels: list[str] = []
+    for label in (
+        humanize_ncb(policy.ncb_available),
+        humanize_opd(policy.opd_cover),
+        humanize_daycare(policy.daycare_cover),
+        humanize_wellness(policy.wellness_benefit),
+        humanize_health_checkup(policy.health_checkup),
+        humanize_consumables(policy.consumables_cover),
+        humanize_global_cover(policy.global_cover),
+    ):
+        if label and label not in labels:
+            labels.append(label)
+    return labels
+
+
 def experience_summary_label(score: float | None) -> str:
     if score is None:
         return "Insufficient review data"
@@ -198,6 +292,7 @@ def build_demo_reasons(item: PolicyRecommendationView) -> list[str]:
         humanize_room_rent(p.room_rent_limit),
         humanize_restoration(p.restoration_benefit),
     ]
+    reasons.extend(build_brochure_benefit_labels(p))
 
     claims = next((e for e in item.experience if e.aspect == "claims"), None)
     if claims and claims.evidence_count > 0:
@@ -278,6 +373,7 @@ def build_policy_display(
         aspect_highlights=build_experience_displays(item.experience),
         demo_reasons=build_demo_reasons(item),
         demo_warnings=build_demo_warnings(item.warnings),
+        brochure_benefits=build_brochure_benefit_labels(item.policy),
         source_url=source_url,
         source_label="Official brochure / policy page",
         review_snippets=sample_review_snippets(item.policy.insurer),

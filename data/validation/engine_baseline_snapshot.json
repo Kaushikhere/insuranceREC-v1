@@ -316,25 +316,25 @@
         "rank": 1,
         "policy_name": "Care Supreme",
         "insurer": "Care Health Insurance",
-        "policy_fit": 0.945,
+        "policy_fit": 0.955,
         "experience_score": 0.1615,
-        "tie_break_applied": true
+        "tie_break_applied": false
       },
       {
         "rank": 2,
-        "policy_name": "ReAssure 2.0 Titanium+",
-        "insurer": "Niva Bupa Health",
-        "policy_fit": 0.945,
-        "experience_score": 0.065,
-        "tie_break_applied": true
+        "policy_name": "Ultimate Care",
+        "insurer": "Care Health Insurance",
+        "policy_fit": 0.955,
+        "experience_score": 0.1615,
+        "tie_break_applied": false
       },
       {
         "rank": 3,
-        "policy_name": "ReAssure 2.0 Platinum+",
-        "insurer": "Niva Bupa Health",
-        "policy_fit": 0.945,
-        "experience_score": 0.065,
-        "tie_break_applied": true
+        "policy_name": "Elevate",
+        "insurer": "ICICI Lombard Health",
+        "policy_fit": 0.944,
+        "experience_score": -0.0413,
+        "tie_break_applied": false
       }
     ]
   },

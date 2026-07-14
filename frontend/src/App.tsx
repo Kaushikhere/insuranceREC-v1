@@ -7,13 +7,16 @@ import { EmptyState } from "./components/EmptyState";
 import {
   ExplainabilityTimeline,
 } from "./components/ExplainabilityTimeline";
+import { ExcludedPanel } from "./components/ExcludedPanel";
 import { HeadToHeadPanel } from "./components/HeadToHeadPanel";
 import { HowItWorks } from "./components/HowItWorks";
 import { IconDocument, IconProfile, IconReview, IconShield } from "./components/icons";
 import { ProfileWarningBanner } from "./components/ProfileWarningBanner";
 import { ResultCard } from "./components/ResultCard";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { TrustBanner } from "./components/TrustBanner";
 import { ViewModeToggle } from "./components/ViewModeToggle";
+import { WhyNotPanel } from "./components/WhyNotPanel";
 import { formatInr } from "./lib/format";
 import { DEMO_PERSONAS } from "./lib/demoPersonas";
 import type { DemoPersona } from "./lib/demoPersonas";
@@ -52,6 +55,8 @@ export default function App() {
   const [response, setResponse] = useState<RecommendResponse | null>(null);
   const [lastPayload, setLastPayload] = useState<RecommendRequest | null>(null);
   const [activePersonaId, setActivePersonaId] = useState<string | null>(null);
+  const [catalogTotal, setCatalogTotal] = useState(51);
+  const [catalogCore, setCatalogCore] = useState(30);
   const { theme, setTheme } = useTheme();
 
   useEffect(() => {
@@ -60,6 +65,8 @@ export default function App() {
         setAspects(data.aspects);
         setAspectEvidence(data.aspect_evidence ?? []);
         setCoverOptions(data.cover_options);
+        if (data.catalog_total) setCatalogTotal(data.catalog_total);
+        if (data.catalog_core) setCatalogCore(data.catalog_core);
         if (data.cover_options.includes(1_000_000)) {
           setCoverWanted(1_000_000);
         } else if (data.cover_options[0]) {
@@ -148,8 +155,8 @@ export default function App() {
         </div>
         <div className="header-actions">
           <div className="flex flex-wrap gap-2">
-            <span className="badge badge-green">15 verified policies</span>
-            <span className="badge badge-blue">Explainable ranking</span>
+            <span className="badge badge-green">{catalogTotal} policies · {catalogCore} core</span>
+            <span className="badge badge-blue">Brochure v2 ranking</span>
           </div>
           <ThemeToggle theme={theme} onChange={setTheme} />
         </div>
@@ -289,6 +296,8 @@ export default function App() {
                 </p>
               )}
 
+              <TrustBanner text={response.meta.trust_disclaimer} />
+
               <ProfileWarningBanner
                 warnings={response.meta.profile_warnings ?? []}
                 confidence={response.meta.profile_ranking_confidence ?? "HIGH"}
@@ -307,6 +316,14 @@ export default function App() {
               )}
 
               <HeadToHeadPanel data={response.head_to_head} developer={mode === "developer"} />
+
+              {response.top.length > 0 && (
+                <WhyNotPanel
+                  entries={response.why_not ?? []}
+                  developer={mode === "developer"}
+                  topN={response.top.length}
+                />
+              )}
 
               {response.top.length > 0 && mode === "demo" && (
                 <p className="well-info mt-4 rounded-xl px-4 py-3 text-sm">
@@ -333,17 +350,7 @@ export default function App() {
                 </div>
               )}
 
-              {response.excluded.length > 0 && (
-                <p className="mt-4 text-sm text-[var(--color-muted)]">
-                  <span className="font-medium text-[var(--color-ink)]">Not eligible:</span>{" "}
-                  {response.excluded
-                    .map(
-                      (e) =>
-                        `${e.policy_name} (${e.excluded_reason_label ?? e.excluded_reason})`,
-                    )
-                    .join(", ")}
-                </p>
-              )}
+              <ExcludedPanel excluded={response.excluded} />
 
               {lastPayload && response.top.length >= 2 && (
                 <CompareSection

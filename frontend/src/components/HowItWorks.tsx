@@ -2,10 +2,10 @@ import { IconDocument, IconProfile, IconReview, IconShield } from "./icons";
 
 const steps = [
   { icon: IconProfile, text: "Enter your preferences" },
-  { icon: IconShield, text: "Identify eligible policies" },
-  { icon: IconDocument, text: "Compare brochure benefits" },
-  { icon: IconReview, text: "Apply customer experience as tie-break" },
-  { icon: IconShield, text: "Recommend the best three" },
+  { icon: IconShield, text: "Filter 51 policies to your eligible pool" },
+  { icon: IconDocument, text: "Score cover, co-pay, restoration, NCB, OPD & wellness" },
+  { icon: IconReview, text: "Break near-ties with premium, then reviews (rare)" },
+  { icon: IconShield, text: "Show top plans plus why the others lost" },
 ];
 
 export function HowItWorks() {

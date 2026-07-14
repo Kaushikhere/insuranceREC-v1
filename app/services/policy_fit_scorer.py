@@ -14,6 +14,14 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Literal
 
+from app.constants.brochure_features import (
+    normalize_maternity,
+    normalize_ncb,
+    normalize_opd,
+    normalize_tri,
+    normalize_wellness,
+)
+from app.constants.restoration_tiers import restoration_fit_score
 from app.services.policy_eligibility import (
     BudgetStatus,
     PolicyEligibilityResult,
@@ -36,6 +44,13 @@ class PolicyFitFeature(str, Enum):
     NAMED_AILMENT_WAITING = "named_ailment_waiting"
     ROOM_RENT = "room_rent"
     RESTORATION = "restoration"
+    NCB_BENEFIT = "ncb_benefit"
+    OPD_COVER = "opd_cover"
+    DAYCARE_COVER = "daycare_cover"
+    WELLNESS_BENEFIT = "wellness_benefit"
+    MATERNITY_COVER = "maternity_cover"
+    CONSUMABLES_COVER = "consumables_cover"
+    GLOBAL_COVER = "global_cover"
     PREMIUM_FIT = "premium_fit"
 
 
@@ -46,6 +61,13 @@ FEATURE_LABELS: dict[PolicyFitFeature, str] = {
     PolicyFitFeature.NAMED_AILMENT_WAITING: "Named ailment waiting",
     PolicyFitFeature.ROOM_RENT: "Room rent",
     PolicyFitFeature.RESTORATION: "Restoration benefit",
+    PolicyFitFeature.NCB_BENEFIT: "No-claim bonus",
+    PolicyFitFeature.OPD_COVER: "OPD cover",
+    PolicyFitFeature.DAYCARE_COVER: "Daycare procedures",
+    PolicyFitFeature.WELLNESS_BENEFIT: "Wellness benefits",
+    PolicyFitFeature.MATERNITY_COVER: "Maternity cover",
+    PolicyFitFeature.CONSUMABLES_COVER: "Consumables cover",
+    PolicyFitFeature.GLOBAL_COVER: "Global / travel cover",
     PolicyFitFeature.PREMIUM_FIT: "Premium affordability",
 }
 
@@ -58,6 +80,13 @@ class PolicyFitWeights:
     named_ailment_waiting: float = 0.5
     room_rent: float = 1.0
     restoration: float = 1.0
+    ncb_benefit: float = 0.35
+    opd_cover: float = 0.3
+    daycare_cover: float = 0.25
+    wellness_benefit: float = 0.25
+    maternity_cover: float = 0.0
+    consumables_cover: float = 0.2
+    global_cover: float = 0.15
     premium_fit: float = 0.0
 
     def as_dict(self) -> dict[PolicyFitFeature, float]:
@@ -68,6 +97,13 @@ class PolicyFitWeights:
             PolicyFitFeature.NAMED_AILMENT_WAITING: self.named_ailment_waiting,
             PolicyFitFeature.ROOM_RENT: self.room_rent,
             PolicyFitFeature.RESTORATION: self.restoration,
+            PolicyFitFeature.NCB_BENEFIT: self.ncb_benefit,
+            PolicyFitFeature.OPD_COVER: self.opd_cover,
+            PolicyFitFeature.DAYCARE_COVER: self.daycare_cover,
+            PolicyFitFeature.WELLNESS_BENEFIT: self.wellness_benefit,
+            PolicyFitFeature.MATERNITY_COVER: self.maternity_cover,
+            PolicyFitFeature.CONSUMABLES_COVER: self.consumables_cover,
+            PolicyFitFeature.GLOBAL_COVER: self.global_cover,
             PolicyFitFeature.PREMIUM_FIT: self.premium_fit,
         }
 
@@ -137,8 +173,13 @@ def score_named_ailment_waiting(named_ailment_waiting_years: int) -> float:
 
 def score_room_rent(room_rent_limit: str) -> float | None:
     normalized = room_rent_limit.strip().upper()
-    if normalized in {"ANY_ROOM", "ACTUALS", "ACTUALS_NO_SUBLIMIT"}:
+    if normalized == "ACTUALS_NO_SUBLIMIT":
         return 1.0
+    if normalized in {"ANY_ROOM", "ACTUALS", "ACTUALS_NO_SUBLIMIT"}:
+        if normalized == "ANY_ROOM":
+            return 0.97
+        if normalized == "ACTUALS":
+            return 0.96
     if normalized in {"SINGLE_PRIVATE", "SINGLE_PRIVATE_AC"}:
         return 0.85
     if normalized in {"SHARED", "SHARED_ROOM"}:
@@ -151,14 +192,56 @@ def score_room_rent(room_rent_limit: str) -> float | None:
 
 
 def score_restoration(restoration_benefit: str) -> float | None:
-    normalized = restoration_benefit.strip().upper()
-    if not normalized or normalized == "UNKNOWN":
+    return restoration_fit_score(restoration_benefit)
+
+
+def score_ncb_benefit(ncb_available: str) -> float | None:
+    tier = normalize_ncb(ncb_available)
+    if tier == "UNKNOWN":
         return None
-    if "UNLIMITED" in normalized or "REASSURE_PLUS" in normalized:
-        return 1.0
-    if "ONCE" in normalized or "LIMITED" in normalized:
-        return 0.6
-    return 0.8
+    return {"YES": 1.0, "LIMITED": 0.7, "NO": 0.4}[tier]
+
+
+def score_opd_cover(opd_cover: str) -> float | None:
+    tier = normalize_opd(opd_cover)
+    if tier == "UNKNOWN":
+        return None
+    return {"ENHANCED": 1.0, "BASIC": 0.7, "NONE": 0.3}[tier]
+
+
+def score_daycare_cover(daycare_cover: str) -> float | None:
+    tier = normalize_tri(daycare_cover)
+    if tier == "UNKNOWN":
+        return None
+    return 1.0 if tier == "YES" else 0.3
+
+
+def score_wellness_benefit(wellness_benefit: str) -> float | None:
+    tier = normalize_wellness(wellness_benefit)
+    if tier == "UNKNOWN":
+        return None
+    return {"ENHANCED": 1.0, "BASIC": 0.7, "NONE": 0.4}[tier]
+
+
+def score_maternity_cover(maternity_cover: str) -> float | None:
+    tier = normalize_maternity(maternity_cover)
+    if tier == "UNKNOWN":
+        return None
+    return {"INCLUDED": 1.0, "WAITING": 0.75, "NONE": 0.3}[tier]
+
+
+def score_consumables_cover(consumables_cover: str) -> float | None:
+    tier = normalize_tri(consumables_cover)
+    if tier == "UNKNOWN":
+        return None
+    return 1.0 if tier == "YES" else 0.35
+
+
+def score_global_cover(global_cover: str) -> float | None:
+    tier = normalize_tri(global_cover)
+    if tier == "UNKNOWN":
+        return None
+    return 1.0 if tier == "YES" else 0.3
 
 
 def score_premium_fit(
@@ -195,6 +278,20 @@ def _feature_value(
         return score_room_rent(policy.room_rent_limit)
     if feature == PolicyFitFeature.RESTORATION:
         return score_restoration(policy.restoration_benefit)
+    if feature == PolicyFitFeature.NCB_BENEFIT:
+        return score_ncb_benefit(policy.ncb_available)
+    if feature == PolicyFitFeature.OPD_COVER:
+        return score_opd_cover(policy.opd_cover)
+    if feature == PolicyFitFeature.DAYCARE_COVER:
+        return score_daycare_cover(policy.daycare_cover)
+    if feature == PolicyFitFeature.WELLNESS_BENEFIT:
+        return score_wellness_benefit(policy.wellness_benefit)
+    if feature == PolicyFitFeature.MATERNITY_COVER:
+        return score_maternity_cover(policy.maternity_cover)
+    if feature == PolicyFitFeature.CONSUMABLES_COVER:
+        return score_consumables_cover(policy.consumables_cover)
+    if feature == PolicyFitFeature.GLOBAL_COVER:
+        return score_global_cover(policy.global_cover)
     if feature == PolicyFitFeature.PREMIUM_FIT:
         return score_premium_fit(policy.premium_indicative_annual, budget_annual)
     raise ValueError(f"Unsupported feature: {feature}")

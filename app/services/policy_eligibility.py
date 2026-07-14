@@ -14,6 +14,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from app.constants.brochure_features import (
+    normalize_maternity,
+    normalize_ncb,
+    normalize_opd,
+    normalize_tri,
+    normalize_wellness,
+)
 from app.constants.policy_catalog import (
     CatalogTier,
     is_in_default_ranking_pool,
@@ -58,6 +65,14 @@ class PolicyRecord:
     verified: bool
     catalog_tier: CatalogTier = "core"
     specialization_tags: tuple[str, ...] = ()
+    ncb_available: str = "UNKNOWN"
+    opd_cover: str = "UNKNOWN"
+    daycare_cover: str = "UNKNOWN"
+    maternity_cover: str = "UNKNOWN"
+    wellness_benefit: str = "UNKNOWN"
+    health_checkup: str = "UNKNOWN"
+    consumables_cover: str = "UNKNOWN"
+    global_cover: str = "UNKNOWN"
 
 
 @dataclass(frozen=True)
@@ -111,6 +126,14 @@ def load_policies(csv_path: Path | None = None) -> tuple[PolicyRecord, ...]:
                     specialization_tags=parse_specialization_tags(
                         row.get("specialization_tags")
                     ),
+                    ncb_available=normalize_ncb(row.get("ncb_available")),
+                    opd_cover=normalize_opd(row.get("opd_cover")),
+                    daycare_cover=normalize_tri(row.get("daycare_cover")),
+                    maternity_cover=normalize_maternity(row.get("maternity_cover")),
+                    wellness_benefit=normalize_wellness(row.get("wellness_benefit")),
+                    health_checkup=normalize_tri(row.get("health_checkup")),
+                    consumables_cover=normalize_tri(row.get("consumables_cover")),
+                    global_cover=normalize_tri(row.get("global_cover")),
                 )
             )
     return tuple(policies)

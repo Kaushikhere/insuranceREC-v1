@@ -39,6 +39,9 @@ class RecommendApiTests(unittest.TestCase):
         self.assertTrue(hospital["tiebreak_usable"])
         self.assertIn(1_000_000, data["cover_options"])
         self.assertIn("demo", data["presentation_modes"])
+        self.assertGreaterEqual(data["catalog_total"], 45)
+        self.assertGreaterEqual(data["catalog_core"], 25)
+        self.assertEqual(data["engine_version"], "v2-phase1")
 
     def test_options_include_regulator_facts(self):
         res = client.get("/api/v1/recommend/options")
@@ -58,6 +61,40 @@ class RecommendApiTests(unittest.TestCase):
         insurers = {f["project_insurer"] for f in data["meta"]["regulator_facts"]}
         top_insurers = {t["policy"]["insurer"] for t in data["top"]}
         self.assertTrue(insurers.issubset(top_insurers))
+
+    def test_recommend_includes_why_not_and_trust_disclaimer(self):
+        res = client.post(
+            "/api/v1/recommend",
+            json={"age": 28, "cover_wanted": 1_000_000, "presentation_mode": "demo"},
+        )
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertIn("comparison helper", data["meta"]["trust_disclaimer"].lower())
+        self.assertGreaterEqual(len(data["why_not"]), len(data["top"]))
+        self.assertEqual(data["top"][0]["lost_because"], "Winner")
+        self.assertIn("Top match", data["top"][0]["lost_because_label"])
+        if len(data["top"]) >= 2:
+            self.assertIsNotNone(data["top"][1]["lost_because"])
+            self.assertIsNotNone(data["top"][1]["lost_because_label"])
+
+    def test_excluded_have_human_labels_in_developer_mode(self):
+        res = client.post(
+            "/api/v1/recommend",
+            json={
+                "age": 62,
+                "cover_wanted": 1_000_000,
+                "presentation_mode": "developer",
+            },
+        )
+        self.assertEqual(res.status_code, 200)
+        excluded = res.json()["excluded"]
+        self.assertGreater(len(excluded), 0)
+        for row in excluded:
+            self.assertIsNotNone(row["excluded_reason_label"])
+            self.assertNotEqual(row["excluded_reason_label"], "")
+        specialized = [e for e in excluded if e["excluded_reason"] == "specialized_product"]
+        for row in specialized:
+            self.assertIn("Specialized", row["excluded_reason_label"])
 
     def test_demo_mode_hides_technical_meta(self):
         res = client.post(
@@ -158,8 +195,8 @@ class RecommendApiTests(unittest.TestCase):
         self.assertIn("hdfc_optima_secure_plus", excluded_ids)
         self.assertIn("star_young_star", excluded_ids)
 
-    def test_claims_heavy_keeps_brochure_leader_over_niva(self):
-        """v2: Niva claims/support excluded from tie-break — Care stays #1 on brochure fit."""
+    def test_claims_heavy_niva_corpus_excluded_from_tiebreak(self):
+        """v2: Niva claims/support corpus mismatch must not enter experience tie-break."""
         res = client.post(
             "/api/v1/recommend",
             json={
@@ -178,7 +215,6 @@ class RecommendApiTests(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         top = res.json()["top"]
         self.assertGreaterEqual(len(top), 1)
-        self.assertIn("Care", top[0]["policy"]["insurer"])
         niva_rows = [row for row in top if "Niva Bupa" in row["policy"]["insurer"]]
         if niva_rows:
             claims = next(

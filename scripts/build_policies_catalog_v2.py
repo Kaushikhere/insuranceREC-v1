@@ -454,11 +454,20 @@ def _load_rows() -> tuple[list[str], list[dict[str, str]]]:
 
 
 def _ensure_catalog_columns(fieldnames: list[str]) -> list[str]:
-    base = [c for c in fieldnames if c not in ("catalog_tier", "specialization_tags")]
+    from app.constants.brochure_features import BROCHURE_V2_COLUMNS
+
+    base = [
+        c
+        for c in fieldnames
+        if c not in ("catalog_tier", "specialization_tags", *BROCHURE_V2_COLUMNS)
+    ]
     if "catalog_tier" not in fieldnames:
         base.append("catalog_tier")
     if "specialization_tags" not in fieldnames:
         base.append("specialization_tags")
+    for col in BROCHURE_V2_COLUMNS:
+        if col not in base:
+            base.append(col)
     return base
 
 

@@ -39,6 +39,9 @@ export interface RecommendOptionsResponse {
   default_top_n: number;
   presentation_modes: string[];
   sparse_max_n: number;
+  catalog_total: number;
+  catalog_core: number;
+  engine_version: string;
   regulator_facts: RegulatorFactView[];
   regulator_disclaimer: string | null;
 }
@@ -72,6 +75,11 @@ export interface PolicySummary {
   room_rent_limit: string;
   restoration_benefit: string;
   source_url: string | null;
+  ncb_available?: string;
+  opd_cover?: string;
+  daycare_cover?: string;
+  wellness_benefit?: string;
+  health_checkup?: string;
 }
 
 export interface ExperienceDisplayView {
@@ -109,6 +117,7 @@ export interface PolicyDisplayView {
   source_label: string;
   review_snippets: ReviewSnippetView[];
   rank_label: string | null;
+  brochure_benefits?: string[];
 }
 
 export interface FeatureScoreView {
@@ -137,6 +146,10 @@ export interface PolicyRecommendationView {
   equally_suitable: boolean;
   fit_tier_peer_count: number;
   display: PolicyDisplayView | null;
+  lost_because?: string | null;
+  lost_because_label?: string | null;
+  similar_brochure_to?: string | null;
+  is_duplicate_profile?: boolean;
 }
 
 export interface HeadToHeadView {
@@ -158,6 +171,19 @@ export interface ExcludedPolicyViewModel {
   excluded_reason_label: string | null;
 }
 
+export interface WhyNotEntryView {
+  rank: number;
+  policy_id: string;
+  policy_name: string;
+  insurer: string;
+  policy_fit: number;
+  lost_because: string;
+  lost_because_label: string;
+  similar_brochure_to: string | null;
+  is_duplicate_profile: boolean;
+  in_top: boolean;
+}
+
 export interface RecommendMeta {
   status_summary: string | null;
   eligible_count: number;
@@ -172,6 +198,7 @@ export interface RecommendMeta {
   recommendation_confidence?: RecommendationConfidence | null;
   regulator_facts: RegulatorFactView[];
   regulator_disclaimer: string | null;
+  trust_disclaimer?: string | null;
 }
 
 export interface PipelineStep {
@@ -194,6 +221,7 @@ export interface RecommendResponse {
   top: PolicyRecommendationView[];
   rankings: PolicyRecommendationView[];
   excluded: ExcludedPolicyViewModel[];
+  why_not?: WhyNotEntryView[];
 }
 
 export interface PolicyComparisonView {

@@ -13,7 +13,7 @@ export function DemoPersonaPicker({ personas, activeId, onSelect }: Props) {
         Demo scenarios
       </p>
       <p className="mt-1 text-xs text-[var(--color-muted)]">
-        One-click profiles that show different insurers in your top results.
+        One-click age groups — cover and priorities adjust with each profile.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {personas.map((persona) => {

@@ -27,6 +27,7 @@ from app.schemas.recommendation import (
     RecommendRequest,
     RecommendResponse,
     RegulatorFactView,
+    WhyNotEntryView,
     aspect_options,
 )
 from app.services.evidence_policy import build_aspect_evidence_summaries
@@ -42,18 +43,21 @@ from app.services.hybrid_recommender import (
     recommend_policies,
 )
 from app.services.insurer_recommender import SPARSE_MAX_N
+from app.services.policy_eligibility import load_policies
 from app.services.irdai_context import (
     REGULATOR_DISCLAIMER,
     facts_for_insurers,
     load_regulator_facts,
 )
 from app.services.recommendation_presenter import (
+    TRUST_DISCLAIMER,
     build_head_to_head,
     build_policy_comparison,
     build_policy_display,
     humanize_excluded_reason,
     humanize_profile_warnings,
 )
+from app.services.why_not import explain_rankings, WhyNotResult
 
 router = APIRouter(prefix=settings.api_v1_prefix, tags=["recommendations"])
 
@@ -90,10 +94,21 @@ def _policy_summary(rec: HybridPolicyRecommendation) -> PolicySummary:
         room_rent_limit=p.room_rent_limit,
         restoration_benefit=p.restoration_benefit,
         source_url=p.source_url or None,
+        ncb_available=p.ncb_available,
+        opd_cover=p.opd_cover,
+        daycare_cover=p.daycare_cover,
+        wellness_benefit=p.wellness_benefit,
+        health_checkup=p.health_checkup,
+        consumables_cover=p.consumables_cover,
+        global_cover=p.global_cover,
     )
 
 
-def _serialize_recommendation(rec: HybridPolicyRecommendation) -> PolicyRecommendationView:
+def _serialize_recommendation(
+    rec: HybridPolicyRecommendation,
+    *,
+    why: WhyNotResult | None = None,
+) -> PolicyRecommendationView:
     return PolicyRecommendationView(
         rank=rec.rank,
         policy=_policy_summary(rec),
@@ -131,6 +146,10 @@ def _serialize_recommendation(rec: HybridPolicyRecommendation) -> PolicyRecommen
         tie_break_applied=rec.tie_break_applied,
         equally_suitable=rec.equally_suitable,
         fit_tier_peer_count=rec.fit_tier_peer_count,
+        lost_because=why.lost_because if why else None,
+        lost_because_label=why.lost_because_label if why else None,
+        similar_brochure_to=why.similar_brochure_to if why else None,
+        is_duplicate_profile=why.is_duplicate_profile if why else False,
     )
 
 
@@ -141,6 +160,12 @@ def _apply_presentation(
     experience_weights: dict[str, float] | None,
 ) -> RecommendResponse:
     source_urls = {item.policy.policy_id: item.policy.source_url for item in response.top}
+
+    # Always humanize exclusion codes (demo + developer).
+    for ex in response.excluded:
+        ex.excluded_reason_label = humanize_excluded_reason(ex.excluded_reason)
+
+    response.meta.trust_disclaimer = TRUST_DISCLAIMER
 
     if mode == "demo":
         response.meta.fit_tie_band = None
@@ -179,8 +204,6 @@ def _apply_presentation(
                     item,
                     source_url=item.policy.source_url,
                 )
-        for ex in response.excluded:
-            ex.excluded_reason_label = humanize_excluded_reason(ex.excluded_reason)
     else:
         shown = len(response.top)
         response.meta.status_summary = (
@@ -205,17 +228,46 @@ def _serialize_result(
     *,
     mode: Literal["demo", "developer"] = "demo",
 ) -> RecommendResponse:
-    rankings = [_serialize_recommendation(rec) for rec in result.rankings]
-    top = [_serialize_recommendation(rec) for rec in result.top]
+    why_results = explain_rankings(list(result.rankings))
+    why_by_id = {
+        rec.policy.policy_id: why
+        for rec, why in zip(result.rankings, why_results, strict=True)
+    }
+    top_ids = {rec.policy.policy_id for rec in result.top}
+
+    rankings = [
+        _serialize_recommendation(rec, why=why_by_id.get(rec.policy.policy_id))
+        for rec in result.rankings
+    ]
+    top = [
+        _serialize_recommendation(rec, why=why_by_id.get(rec.policy.policy_id))
+        for rec in result.top
+    ]
     excluded = [
         ExcludedPolicyViewModel(
             policy_id=item.policy.policy_id,
             policy_name=item.policy.policy_name,
             insurer=item.policy.insurer,
             excluded_reason=item.excluded_reason,
+            excluded_reason_label=humanize_excluded_reason(item.excluded_reason),
             budget_status=item.budget_status,
         )
         for item in result.excluded
+    ]
+    why_not = [
+        WhyNotEntryView(
+            rank=rec.rank,
+            policy_id=rec.policy.policy_id,
+            policy_name=rec.policy.policy_name,
+            insurer=rec.policy.insurer,
+            policy_fit=round(rec.policy_fit, 4),
+            lost_because=why.lost_because,
+            lost_because_label=why.lost_because_label,
+            similar_brochure_to=why.similar_brochure_to,
+            is_duplicate_profile=why.is_duplicate_profile,
+            in_top=rec.policy.policy_id in top_ids,
+        )
+        for rec, why in zip(result.rankings, why_results, strict=True)
     ]
     exp_weights = {
         aspect.value: weight for aspect, weight in result.experience_weights.items()
@@ -264,8 +316,15 @@ def _serialize_result(
         recommendation_confidence=confidence,
         regulator_facts=_regulator_fact_views(insurers),
         regulator_disclaimer=REGULATOR_DISCLAIMER,
+        trust_disclaimer=TRUST_DISCLAIMER,
     )
-    response = RecommendResponse(meta=meta, top=top, rankings=rankings, excluded=excluded)
+    response = RecommendResponse(
+        meta=meta,
+        top=top,
+        rankings=rankings,
+        excluded=excluded,
+        why_not=why_not,
+    )
     return _apply_presentation(response, mode=mode, experience_weights=exp_weights)
 
 
@@ -291,12 +350,17 @@ def recommend_options() -> RecommendOptionsResponse:
         AspectEvidenceOption(**summary.to_option_dict())
         for summary in build_aspect_evidence_summaries()
     ]
+    policies = load_policies()
+    catalog_core = sum(1 for p in policies if p.catalog_tier == "core")
     return RecommendOptionsResponse(
         aspects=aspect_options(),
         aspect_evidence=evidence,
         cover_options=list(COVER_OPTIONS),
         default_top_n=DEFAULT_TOP_N,
         sparse_max_n=SPARSE_MAX_N,
+        catalog_total=len(policies),
+        catalog_core=catalog_core,
+        engine_version="v2-phase1",
         regulator_facts=_all_regulator_fact_views(),
         regulator_disclaimer=REGULATOR_DISCLAIMER,
     )

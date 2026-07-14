@@ -109,10 +109,12 @@ export function ResultCard({ item, developer, confidence }: Props) {
 
   const featureBadges = useMemo(() => {
     if (!d) return [];
+    const brochure = d.brochure_benefits ?? [];
     return [
       { label: d.co_pay_label, tone: "green" as const },
       { label: formatInr(item.selected_cover) + " cover", tone: "blue" as const },
       { label: humanizeRestoration(item.policy.restoration_benefit), tone: "neutral" as const },
+      ...brochure.slice(0, 3).map((label) => ({ label, tone: "neutral" as const })),
     ];
   }, [d, item.policy.restoration_benefit, item.selected_cover]);
 
@@ -134,6 +136,21 @@ export function ResultCard({ item, developer, confidence }: Props) {
             <span className="text-[var(--color-muted)]">#{item.rank}</span> {item.policy.policy_name}
           </h3>
           <p className="mt-1 text-sm text-[var(--color-muted)]">{item.policy.insurer}</p>
+          {item.is_duplicate_profile && item.similar_brochure_to && (
+            <p className="mt-2 text-xs text-[var(--color-muted)]">
+              Similar brochure profile to {item.similar_brochure_to}
+            </p>
+          )}
+          {!developer && item.rank > 1 && item.lost_because_label && (
+            <p className="mt-2 text-xs leading-relaxed text-[var(--color-muted)]">
+              {item.lost_because_label}
+            </p>
+          )}
+          {developer && item.rank > 1 && item.lost_because && (
+            <p className="mt-2 text-xs leading-relaxed text-[var(--color-muted)]">
+              lost_because: {item.lost_because}
+            </p>
+          )}
         </div>
         {!developer && <MatchBadge label={matchLabel} />}
       </div>
@@ -265,6 +282,13 @@ export function ResultCard({ item, developer, confidence }: Props) {
             tie_break={String(item.tie_break_applied)} · confidence={item.ranking_confidence} ·
             restoration={humanizeRestoration(item.policy.restoration_benefit)}
           </p>
+          {(item.policy.ncb_available || item.policy.opd_cover) && (
+            <p className="mt-2">
+              ncb={item.policy.ncb_available ?? "—"} · opd={item.policy.opd_cover ?? "—"} ·
+              wellness={item.policy.wellness_benefit ?? "—"} · daycare=
+              {item.policy.daycare_cover ?? "—"}
+            </p>
+          )}
           {item.feature_breakdown.length > 0 && (
             <ul className="mt-3 list-disc space-y-1 pl-4">
               {item.feature_breakdown.map((f) => (

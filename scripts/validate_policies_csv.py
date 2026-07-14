@@ -7,11 +7,34 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from app.constants.brochure_features import (
+    BROCHURE_V2_COLUMNS,
+    VALID_MATERNITY,
+    VALID_NCB,
+    VALID_OPD,
+    VALID_TRI,
+    VALID_WELLNESS,
+)
+
 POLICIES_CSV = ROOT / "data" / "policies" / "policies_expanded.csv"
 if not POLICIES_CSV.exists():
     POLICIES_CSV = ROOT / "data" / "policies" / "policies.csv"
 MAP_CSV = ROOT / "data" / "policies" / "INSURER_NAME_MAP.csv"
 REVIEW_BASELINE = ROOT / "data" / "processed" / "review_baseline_frozen.csv"
+
+BROCHURE_VALIDATORS: dict[str, frozenset[str]] = {
+    "ncb_available": VALID_NCB,
+    "opd_cover": VALID_OPD,
+    "daycare_cover": VALID_TRI,
+    "maternity_cover": VALID_MATERNITY,
+    "wellness_benefit": VALID_WELLNESS,
+    "health_checkup": VALID_TRI,
+    "consumables_cover": VALID_TRI,
+    "global_cover": VALID_TRI,
+}
 
 
 def load_csv(path: Path) -> list[dict[str, str]]:
@@ -47,6 +70,11 @@ def main() -> int:
     if len(policy_ids) != len(set(policy_ids)):
         errors.append("Duplicate policy_id values")
 
+    header = set(policies[0].keys()) if policies else set()
+    for col in BROCHURE_V2_COLUMNS:
+        if col not in header:
+            errors.append(f"Missing brochure v2 column: {col}")
+
     map_review = {r["policy_insurer_name"]: r["review_insurer_name"] for r in name_map}
     for p in policies:
         insurer = p["insurer"]
@@ -67,6 +95,12 @@ def main() -> int:
             for part in parts:
                 if not part.isdigit():
                     errors.append(f"Non-numeric SI '{part}' in {p['policy_id']}")
+        for col, valid in BROCHURE_VALIDATORS.items():
+            raw = p.get(col, "").strip().upper()
+            if not raw or raw == "UNKNOWN":
+                errors.append(f"Missing brochure field {col} for {p['policy_id']}")
+            elif raw not in valid:
+                errors.append(f"Invalid {col}='{raw}' for {p['policy_id']}")
 
     insurers_in_policies = {p["insurer"] for p in policies}
     if len(insurers_in_policies) != 5:

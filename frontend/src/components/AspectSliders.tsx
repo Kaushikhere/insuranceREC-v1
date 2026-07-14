@@ -1,6 +1,9 @@
 import { evidenceLabel, evidenceLevel } from "../lib/labels";
 import type { AspectEvidenceOption, AspectOption, ExperienceWeights } from "../types/api";
 
+/** Must match API `ExperienceWeightsInput` max (app/schemas/recommendation.py). */
+export const EXPERIENCE_WEIGHT_MAX = 5;
+
 interface Props {
   aspects: AspectOption[];
   aspectEvidence: AspectEvidenceOption[];
@@ -62,7 +65,7 @@ export function AspectSliders({ aspects, aspectEvidence, weights, developer, onC
             <input
               type="range"
               min={0}
-              max={10}
+              max={EXPERIENCE_WEIGHT_MAX}
               step={1}
               value={val}
               onChange={(e) => onChange(key, Number(e.target.value))}
