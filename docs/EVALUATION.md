@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-07-13  
 **Branch:** `v2-engine`  
-**Status:** Ranking engine mature; brochure annotations PDF-validated for flagships; why-not panel shipped. v2.0 tag pending optional human eval.
+**Status:** Ranking engine mature; brochure annotations PDF-validated; why-not + trust UX shipped. Tagged **v2.0** (optional human labels remain future work).
 
 This document explains **how** policies are ranked, **why** weights were chosen, and **what** the 20-persona audit shows after conservative brochure corrections. It is the interview-facing answer to: *"Why did HDFC rank below Care?"*
 
